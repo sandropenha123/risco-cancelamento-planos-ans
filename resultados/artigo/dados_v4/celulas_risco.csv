@@ -1,0 +1,9 @@
+﻿corte,niveis,ufs,celulas_media,celulas_min,celulas_max,casos
+UF,1,22,22.0,22,22,286
+contratacao,3,22,62.0,62,62,806
+idade,10,22,217.0,217,217,2821
+vinculo,2,22,44.0,44,44,572
+contratacao x idade,30,22,446.0,442,449,5798
+contratacao x vinculo,6,22,117.6923076923077,117,118,1530
+idade x vinculo,20,22,387.7692307692308,385,390,5041
+contratacao x idade x vinculo,60,22,659.0,653,666,8567

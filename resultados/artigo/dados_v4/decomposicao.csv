@@ -1,0 +1,169 @@
+﻿corte,categoria,grupo,fluxo,contribuicao
+vinculo,dependente,Hapvida,ade,0.3640871537729892
+vinculo,titular,Hapvida,ade,0.09569671876321073
+vinculo,dependente,Hapvida,can,0.8895902636894992
+vinculo,titular,Hapvida,can,2.9670128527767847
+vinculo,dependente,Demais,ade,-0.6117914953223558
+vinculo,titular,Demais,ade,-0.4772737063690441
+vinculo,dependente,Demais,can,-0.21988575656429477
+vinculo,titular,Demais,can,-0.29854205348250895
+contratacao,adesao,Hapvida,ade,0.2736206449386552
+contratacao,empresarial,Hapvida,ade,-0.10195417083014857
+contratacao,individual,Hapvida,ade,0.2879123587075691
+contratacao,adesao,Hapvida,can,0.24531610369674176
+contratacao,empresarial,Hapvida,can,2.302976408278629
+contratacao,individual,Hapvida,can,1.308707536093843
+contratacao,adesao,Demais,ade,-0.242828035568321
+contratacao,empresarial,Demais,ade,-0.7157895110479207
+contratacao,individual,Demais,ade,-0.13122035620672864
+contratacao,adesao,Demais,can,-0.2624306691540127
+contratacao,empresarial,Demais,can,-0.05895238541723524
+contratacao,individual,Demais,can,-0.19853680763736725
+faixa,0 a 18 anos,Hapvida,ade,0.07825494219497325
+faixa,19 a 23 anos,Hapvida,ade,-0.19769727557455707
+faixa,24 a 28 anos,Hapvida,ade,-0.24247206821868955
+faixa,29 a 33 anos,Hapvida,ade,-0.09081426698143921
+faixa,34 a 38 anos,Hapvida,ade,-0.08668354201819828
+faixa,39 a 43 anos,Hapvida,ade,-0.03169002513546543
+faixa,44 a 48 anos,Hapvida,ade,0.19659042626412257
+faixa,49 a 53 anos,Hapvida,ade,0.22582893967473017
+faixa,54 a 58 anos,Hapvida,ade,0.21917458763575404
+faixa,59 anos ou mais,Hapvida,ade,0.389289646359264
+faixa,0 a 18 anos,Hapvida,can,0.8825478587768623
+faixa,19 a 23 anos,Hapvida,can,0.24085318362872254
+faixa,24 a 28 anos,Hapvida,can,0.16868289690925298
+faixa,29 a 33 anos,Hapvida,can,0.25509083259739673
+faixa,34 a 38 anos,Hapvida,can,0.1830541937606539
+faixa,39 a 43 anos,Hapvida,can,0.2860517556167688
+faixa,44 a 48 anos,Hapvida,can,0.457342927441122
+faixa,49 a 53 anos,Hapvida,can,0.40648336295949355
+faixa,54 a 58 anos,Hapvida,can,0.3594270280166699
+faixa,59 anos ou mais,Hapvida,can,0.6170754372566021
+faixa,0 a 18 anos,Demais,ade,-0.47507073579963616
+faixa,19 a 23 anos,Demais,ade,-0.07186462173298241
+faixa,24 a 28 anos,Demais,ade,-0.17161885695473403
+faixa,29 a 33 anos,Demais,ade,-0.13103864938096357
+faixa,34 a 38 anos,Demais,ade,-0.18638336859490323
+faixa,39 a 43 anos,Demais,ade,-0.1648161026432303
+faixa,44 a 48 anos,Demais,ade,0.023121022807550892
+faixa,49 a 53 anos,Demais,ade,0.022760685275584683
+faixa,54 a 58 anos,Demais,ade,0.017623519473216644
+faixa,59 anos ou mais,Demais,ade,0.048456143280921696
+faixa,0 a 18 anos,Demais,can,-0.24962176679708542
+faixa,19 a 23 anos,Demais,can,-0.00789951006708034
+faixa,24 a 28 anos,Demais,can,-0.09862619973030617
+faixa,29 a 33 anos,Demais,can,-0.05772715324885158
+faixa,34 a 38 anos,Demais,can,-0.12380789853272088
+faixa,39 a 43 anos,Demais,can,-0.11543275206448884
+faixa,44 a 48 anos,Demais,can,0.06315087355805715
+faixa,49 a 53 anos,Demais,can,0.03816776972956695
+faixa,54 a 58 anos,Demais,can,0.017734763650367746
+faixa,59 anos ou mais,Demais,can,0.015779736976381104
+uf,AC,Hapvida,ade,-0.0001947765103318688
+uf,AL,Hapvida,ade,-0.04919673615555956
+uf,AM,Hapvida,ade,-0.5293740726836761
+uf,AP,Hapvida,ade,0.0016660013748537414
+uf,BA,Hapvida,ade,-0.04833597920685037
+uf,CE,Hapvida,ade,-0.5096043560375969
+uf,DF,Hapvida,ade,0.061250651495296404
+uf,ES,Hapvida,ade,-0.018326350575273247
+uf,GO,Hapvida,ade,0.042322781921349736
+uf,MA,Hapvida,ade,-0.045866641598205166
+uf,MG,Hapvida,ade,0.08545151120188249
+uf,MS,Hapvida,ade,0.019995647622504577
+uf,MT,Hapvida,ade,-0.036203044696274216
+uf,PA,Hapvida,ade,-0.22919880784200325
+uf,PB,Hapvida,ade,-0.02728815524886026
+uf,PE,Hapvida,ade,0.29255194233701387
+uf,PI,Hapvida,ade,-0.08864658248013435
+uf,PR,Hapvida,ade,-0.09903095472287693
+uf,RJ,Hapvida,ade,0.45638266311857667
+uf,RN,Hapvida,ade,-0.08491841393921847
+uf,RO,Hapvida,ade,0.009567902861997452
+uf,RR,Hapvida,ade,0.0001381503739913379
+uf,RS,Hapvida,ade,0.15945916413564926
+uf,SC,Hapvida,ade,-0.07427805586082388
+uf,SE,Hapvida,ade,-0.06536908215111462
+uf,SP,Hapvida,ade,1.236403505157295
+uf,TO,Hapvida,ade,0.0004728198628236837
+uf,AC,Hapvida,can,-0.0006421400123168995
+uf,AL,Hapvida,can,0.0343048775773647
+uf,AM,Hapvida,can,-0.063923421801927
+uf,AP,Hapvida,can,0.0014478658899487104
+uf,BA,Hapvida,can,0.07214529717245871
+uf,CE,Hapvida,can,0.0009794734409672434
+uf,DF,Hapvida,can,0.09673430228044397
+uf,ES,Hapvida,can,0.0012758628530371604
+uf,GO,Hapvida,can,0.07564787143056179
+uf,MA,Hapvida,can,-0.016929687998390192
+uf,MG,Hapvida,can,-0.22995957619630567
+uf,MS,Hapvida,can,0.057242135487205456
+uf,MT,Hapvida,can,0.009267815912838767
+uf,PA,Hapvida,can,0.0393630916633891
+uf,PB,Hapvida,can,0.047530369991284065
+uf,PE,Hapvida,can,0.4852865840605316
+uf,PI,Hapvida,can,0.0408891797043196
+uf,PR,Hapvida,can,0.0897810954220814
+uf,RJ,Hapvida,can,0.12216291393778983
+uf,RN,Hapvida,can,0.5407914448454211
+uf,RO,Hapvida,can,0.00451494216230206
+uf,RR,Hapvida,can,3.026079686529586e-07
+uf,RS,Hapvida,can,0.1458771274101294
+uf,SC,Hapvida,can,0.024216108994818287
+uf,SE,Hapvida,can,0.03444695026546046
+uf,SP,Hapvida,can,2.2444178451350854
+uf,TO,Hapvida,can,-0.0002967745120960945
+uf,AC,Demais,ade,-0.0038250324603263737
+uf,AL,Demais,ade,-0.006166347286808149
+uf,AM,Demais,ade,-0.06635803945408153
+uf,AP,Demais,ade,-0.006750352583375567
+uf,BA,Demais,ade,-0.10243508607715507
+uf,CE,Demais,ade,0.00019445511164448322
+uf,DF,Demais,ade,-0.05464826530962959
+uf,ES,Demais,ade,-0.048596801281895405
+uf,GO,Demais,ade,-0.037177033917536184
+uf,MA,Demais,ade,-0.013627306903991757
+uf,MG,Demais,ade,-0.4221384575317441
+uf,MS,Demais,ade,-0.0121874143171359
+uf,MT,Demais,ade,-0.011170693610612625
+uf,PA,Demais,ade,-0.0021222266584346606
+uf,PB,Demais,ade,-0.00769468300786376
+uf,PE,Demais,ade,-0.037351663062458546
+uf,PI,Demais,ade,-0.006981710684771558
+uf,PR,Demais,ade,-0.0746913985715289
+uf,RJ,Demais,ade,-0.3208235658351932
+uf,RN,Demais,ade,0.14336544539606438
+uf,RO,Demais,ade,-0.006570206293936916
+uf,RR,Demais,ade,0.011483780592182302
+uf,RS,Demais,ade,-0.13938583536489776
+uf,SC,Demais,ade,0.020739802944705343
+uf,SE,Demais,ade,0.002968406147762473
+uf,SP,Demais,ade,0.11746842317827688
+uf,TO,Demais,ade,-0.0043176828919894985
+uf,AC,Demais,can,-0.00249103398254175
+uf,AL,Demais,can,-0.0007088048363418234
+uf,AM,Demais,can,-0.04154017277665533
+uf,AP,Demais,can,0.009374552756318802
+uf,BA,Demais,can,-0.010989025684825585
+uf,CE,Demais,can,0.005406802532742028
+uf,DF,Demais,can,-0.0738538427107179
+uf,ES,Demais,can,-0.027670355669774487
+uf,GO,Demais,can,-0.0012016627778018915
+uf,MA,Demais,can,0.011303690951740795
+uf,MG,Demais,can,-0.22368341410369044
+uf,MS,Demais,can,0.032532382021075064
+uf,MT,Demais,can,-0.015052537529786341
+uf,PA,Demais,can,-0.04417800127016224
+uf,PB,Demais,can,0.009006038486874677
+uf,PE,Demais,can,6.404952793415131e-05
+uf,PI,Demais,can,-0.017839715946383717
+uf,PR,Demais,can,-0.047690080207622894
+uf,RJ,Demais,can,-0.2859499218630282
+uf,RN,Demais,can,0.0019982255938341686
+uf,RO,Demais,can,0.010095265900386608
+uf,RR,Demais,can,0.016875040895023355
+uf,RS,Demais,can,-0.009709518381488536
+uf,SC,Demais,can,0.04457329874577101
+uf,SE,Demais,can,0.028548019070731807
+uf,SP,Demais,can,0.11173670281918457
+uf,TO,Demais,can,0.0027600954582565683

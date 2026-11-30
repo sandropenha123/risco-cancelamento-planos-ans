@@ -1,0 +1,4 @@
+Registro do protocolo da rodada 2 (doc 30), 27/11/2026 03:06, antes de qualquer execução (nem o teste de fumaça).
+74a9d0b2484ac3e869ad25348dd2dfb9d77d59df9cc64a5537fe38d1c49e89c2 *30_PROTOCOLO_RODADA2_RISCO.md
+337db3b0b1646b76b273b66ce955441283ea2ab50aecc09fbc1029effdadc529 *piloto_fluxos/rodada2_risco.py
+295346c106d076d596314764f8cd12c63eca1705403ecce715a8897a17d71d25 *piloto_fluxos/seis_cenarios.py

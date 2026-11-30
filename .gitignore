@@ -1,0 +1,4 @@
+# dados brutos e derivados da ANS: baixar com src/dados/baixar_base.py
+/dados/
+*.zip
+__pycache__/
