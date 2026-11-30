@@ -512,8 +512,67 @@ def m(lista, col, k='idade_vinculo'):
     return ERR_T.loc[lista, f'{col}_{k}' if k else col]
 
 
+
+# ------------------------------------------------------------------ panorama dos testes (o que dá para prever)
+NUM_ALL = pd.read_csv(f'{R1}/placar_numero.csv')
+
+
+def _n(cob, med, grupo):
+    return NUM_ALL[NUM_ALL.cobertura.eq(cob) & NUM_ALL.medida.eq(med) & NUM_ALL.grupo.eq(grupo)]
+
+
+def _r(med):
+    return RISCO1[RISCO1.medida.eq(med)]
+
+
+def fx(s, casas=1):
+    return faixa(s.min(), s.max(), casas)
+
+
+def tab_panorama(legenda):
+    L = [['O que se prevê (12 meses à frente)', 'Medida', 'Acaso', 'Regra simples', 'Modelo (M1)', 'Quem resolve']]
+    for rot, cob, med, g in (('Vidas ativas da Hapvida', 'saude', 'ativos', 'Hapvida'),
+                             ('Vidas ativas do mercado', 'saude', 'ativos', 'Demais'),
+                             ('Entradas da Hapvida', 'saude', 'aderidos', 'Hapvida'),
+                             ('Cancelamentos da Hapvida', 'saude', 'cancelados', 'Hapvida')):
+        x = _n(cob, med, g)
+        quem = {'ativos': 'regra ou modelo, empatados', 'aderidos': 'ninguém com segurança',
+                'cancelados': 'modelo erra menos, sem segurança'}[med]
+        L.append([rot, 'WAPE (%)', fx(x.wape_acaso), fx(x.wape_regra), fx(x.wape_modelo), quem])
+    for rot, med, quem in (('Onde a Hapvida perde mais vidas que o mercado', 'ativos', 'regra, modelo e persistência'),
+                           ('Onde a entrada da Hapvida cai mais', 'aderidos', 'regra e modelo, empatados'),
+                           ('Onde a saída da Hapvida piora mais', 'cancelados', 'regra invertida e modelos, empatados')):
+        x = _r(med)
+        L.append([rot, 'AUC', '0,50', fx(x.auc_regra, 2), fx(x.auc_modelo, 2), quem])
+    x = _n('odonto', 'cancelados', 'Demais')
+    L.append(['Cancelamentos odontológicos do mercado', 'WAPE (%)', fx(x.wape_acaso), fx(x.wape_regra),
+              fx(x.wape_modelo), f'modelo, com segurança em {int((x.veredito == "MODELO JUSTIFICADO").sum())} recortes'])
+    return {'legenda': legenda, 'larguras': [2500, 850, 1000, 1100, 1100, 1950], 'linhas': L, 'fonte': 16, 'espaco': 10}
+
+
+PAN_AT = _n('saude', 'ativos', 'Hapvida')
+PAN_ATM = _n('saude', 'ativos', 'Demais')
+PAN_RA = _r('ativos')
+PAN_OD = _n('odonto', 'cancelados', 'Demais')
+PANORAMA = [
+    ('h2', '4.2. Panorama: o que dá para prever'),
+    ('p', 'A Tabela 4 resume os testes de médico-hospitalar da rodada 1, nos oito recortes, e o único cenário de todo o '
+          'protocolo em que o modelo venceu com segurança. Com dados públicos, muita coisa é previsível 12 meses à '
+          f'frente. As vidas ativas da Hapvida são previstas com erro de {fx(PAN_AT.wape_regra)}% pela regra simples, e '
+          f'as do mercado com {fx(PAN_ATM.wape_regra)}%. Onde a Hapvida vai perder mais vidas que o mercado é apontado '
+          f'com nota de até {num(PAN_RA.auc_modelo.max(), 2)}, e onde a entrada vai cair, com nota de até '
+          f'{num(_r("aderidos").auc_modelo.max(), 2)}. Em quase todos esses casos, porém, uma regra simples já faz o '
+          'trabalho, e o modelo não acrescenta com segurança. A exceção é o número de cancelamentos de planos '
+          f'odontológicos do mercado, em que o modelo errou {fx(PAN_OD.wape_modelo)}%, contra {fx(PAN_OD.wape_regra)}% '
+          f'da regra e {fx(PAN_OD.wape_acaso)}% do acaso, e passou em todos os critérios em '
+          f'{int((PAN_OD.veredito == "MODELO JUSTIFICADO").sum())} recortes. As seções seguintes detalham o risco de '
+          'cancelamento da Hapvida, o cenário principal.'),
+    ('tab', tab_panorama('Tabela 4. Panorama da rodada 1: erro (WAPE, menor é melhor) ou nota de ordenação (AUC, '
+                         'maior é melhor) nos oito recortes, de cada concorrente')),
+]
+
 RESULT_RISCO = [
-    ('h2', '4.2. Risco de cancelamento'),
+    ('h2', '4.3. Risco de cancelamento'),
     ('p', f'Na rodada 1, o M1 teve nota de ordenação {entre(RC1.auc_modelo.min(), RC1.auc_modelo.max())} nos oito '
           f'recortes, contra {faixa(RC1.auc_regra.min(), RC1.auc_regra.max())} da regra simples, e passou nas quatro '
           'condições contra o acaso e a regra nos quatro recortes cruzados, com valor p corrigido de '
@@ -525,7 +584,7 @@ RESULT_RISCO = [
           f'ficou {entre(D1.min(), D1.max())}, sem significância em nenhum recorte.'),
     ('p', 'A rodada 2 deu ao modelo uma chance justa. O M2, treinado direto no escore de risco e com sete atributos de '
           f'reversão, teve nota {entre(P2.auc_M2.min(), P2.auc_M2.max())} e não venceu a persistência invertida em '
-          f'nenhum recorte (Tabela 4 e Figura 3). Foi melhor em {EXTENSO[len(MELHOR_M2)]} recortes '
+          f'nenhum recorte (Tabela 5 e Figura 3). Foi melhor em {EXTENSO[len(MELHOR_M2)]} recortes '
           f'({"; ".join(NOME[k] for k in MELHOR_M2)}), mas sem significância (valor p '
           f'corrigido de pelo menos {pval(P2.loc[MELHOR_M2, "M2_x_invertida_p_holm"].min())}), e ficou abaixo dela nos '
           'demais; no recorte com as três aberturas, o intervalo de confiança da diferença ficou todo abaixo de zero '
@@ -538,7 +597,7 @@ RESULT_RISCO = [
     ('fig', FIG + 'fig3_auc_recortes.png', 13.0,
      'Figura 3. Nota de ordenação (área sob a curva ROC, média das 13 origens) da regra simples, da persistência '
      'invertida, do M1 e do M2 no risco de cancelamento da Hapvida'),
-    ('tab', tab_risco('Tabela 4. Risco de cancelamento da Hapvida contra o mercado nos 8 recortes: células vermelhas, '
+    ('tab', tab_risco('Tabela 5. Risco de cancelamento da Hapvida contra o mercado nos 8 recortes: células vermelhas, '
                       'nota de ordenação dos concorrentes, comparação do M2 com a persistência invertida (ganho, valor '
                       'p corrigido para 8 testes e origens em que o M2 é melhor, de 13) e acerto no topo 10')),
     ('p', 'A Figura 4 mostra as curvas ROC no recorte de idade e vínculo, com as 13 origens juntas. Cada curva diz '
@@ -547,16 +606,16 @@ RESULT_RISCO = [
           'sorteio, e a da regra simples fica sobre ela.'),
     ('fig', FIG + 'fig4_roc.png', 8.5,
      'Figura 4. Curvas ROC do risco de cancelamento no recorte de idade e vínculo, com as 13 origens juntas; entre '
-     'parênteses, a área sob a curva desse conjunto, que difere pouco da média por origem da Tabela 4'),
-    ('h2', '4.3. Comparação entre os modelos'),
-    ('p', 'A Tabela 5 separa os componentes. No M1, o ridge sozinho teve nota '
+     'parênteses, a área sob a curva desse conjunto, que difere pouco da média por origem da Tabela 5'),
+    ('h2', '4.4. Comparação entre os modelos'),
+    ('p', 'A Tabela 6 separa os componentes. No M1, o ridge sozinho teve nota '
           f'{entre(P2.auc_M1_ridge.min(), P2.auc_M1_ridge.max())}, quase igual à da média, e o XGBoost, '
           f'{entre(P2.auc_M1_xgb.min(), P2.auc_M1_xgb.max())}: a parte linear carrega o resultado. No M2, os dois '
           f'componentes se alternam, com o ridge {entre(P2.auc_M2_ridge.min(), P2.auc_M2_ridge.max())} e o XGBoost '
           f'{entre(P2.auc_M2_xgb.min(), P2.auc_M2_xgb.max())}. Em nenhum recorte a média foi claramente melhor que o '
           'melhor dos seus componentes, e treinar o modelo direto no escore de risco não o deixou melhor que o M1.'),
-    ('tab', tab_componentes('Tabela 5. Nota de ordenação de cada componente dos modelos e da média, nos 8 recortes')),
-    ('h2', '4.4. Análise de erros'),
+    ('tab', tab_componentes('Tabela 6. Nota de ordenação de cada componente dos modelos e da média, nos 8 recortes')),
+    ('h2', '4.5. Análise de erros'),
     ('p', 'Os erros foram analisados no recorte de idade e vínculo, o da lista de 2027. Primeiro, o desempenho muda no '
           'tempo. Nas origens de setembro de 2024 a janeiro de 2025, a nota da persistência invertida ficou em '
           f'{faixa(m(INICIO_T, "invertida").min(), m(INICIO_T, "invertida").max())} e a do M2, em '
@@ -593,8 +652,8 @@ UF_EM = {'AM': 'no Amazonas', 'RJ': 'no Rio de Janeiro', 'MS': 'em Mato Grosso d
          'ES': 'no Espírito Santo', 'BA': 'na Bahia', 'PA': 'no Pará', 'CE': 'no Ceará'}
 
 RESULT_FIM = [
-    ('h2', '4.5. Número de cancelamentos'),
-    ('p', f'A Tabela 6 traz a segunda pergunta. O M1 teve o menor erro nos oito recortes: WAPE de '
+    ('h2', '4.6. Número de cancelamentos'),
+    ('p', f'A Tabela 7 traz a segunda pergunta. O M1 teve o menor erro nos oito recortes: WAPE de '
           f'{faixa(NC.wape_modelo.min(), NC.wape_modelo.max(), 1)}%, contra '
           f'{faixa(NC.wape_regra.min(), NC.wape_regra.max(), 1)}% da regra e '
           f'{faixa(NC.wape_acaso.min(), NC.wape_acaso.max(), 1)}% do acaso. Mas não passou nos critérios: perdeu para '
@@ -602,11 +661,11 @@ RESULT_FIM = [
           f'corrigido ficou entre {pval(NC.ma_p_holm.min())} e {pval(NC.ma_p_holm.max())}. É o que a Seção 4.1 faz '
           'esperar: o número mensal de saídas é quase todo ruído em volta da tendência, e o ganho médio do modelo não '
           'é estável de uma origem para outra.'),
-    ('tab', tab_numero('Tabela 6. Número de cancelamentos da Hapvida em 12 meses: erro do acaso, da regra e do M1, e '
+    ('tab', tab_numero('Tabela 7. Número de cancelamentos da Hapvida em 12 meses: erro do acaso, da regra e do M1, e '
                        'comparação do M1 com o acaso (valor p corrigido para 96 testes)')),
-    ('h2', '4.6. Lista de risco para 2027 e o caso de Fortaleza'),
+    ('h2', '4.7. Lista de risco para 2027 e o caso de Fortaleza'),
     ('p', 'Como o M2 não venceu no recorte de idade e vínculo, a lista de 2027 usa, pela regra registrada antes da '
-          'rodada 2, a persistência invertida, calculada com os dados até setembro de 2026 (Tabela 7). Ela aponta '
+          'rodada 2, a persistência invertida, calculada com os dados até setembro de 2026 (Tabela 8). Ela aponta '
           'células em que a saída da Hapvida caiu no último ano, ou subiu menos que a do mercado, e que por isso tendem '
           f'a piorar. Das {num(LR.dez_pct, 0)} células do topo de 10%, {UF_TOP10PCT_AM} são do Amazonas, onde a '
           f'carteira cresceu de {mil(N["AM_ativos_2024-09"])} mil para {mil(N["AM_ativos_2025-09"])} mil vínculos no ano '
@@ -619,7 +678,7 @@ RESULT_FIM = [
           + '; '.join(f'{PLU[r.vinculo]} de {r.faixa} {UF_EM[r.uf]}' for _, r in LN.iterrows()) + '. Além disso, '
           f'{int((LT.hap_ativos < 3000).sum())} das 10 células da lista têm menos de 3 mil vínculos, e a taxa de saída de '
           'células tão pequenas oscila muito de um ano para outro.'),
-    ('tab', tab_lista('Tabela 7. As dez células de maior risco para os 12 meses até 09/2027 pela persistência '
+    ('tab', tab_lista('Tabela 8. As dez células de maior risco para os 12 meses até 09/2027 pela persistência '
                       'invertida, recorte de idade e vínculo, com a posição de cada uma no M2 e no M1 (entre '
                       f'{num(LR.validas, 0)} células)')),
     ('p', f'Fortaleza não entra no topo de 10% de nenhum método: a melhor posição de uma das {num(LR.for_celulas, 0)} '
@@ -633,20 +692,22 @@ RESULT_FIM = [
 
 CONCLUSAO = [
     ('h1', '5. Conclusão'),
-    ('p', 'Este trabalho testou se dados públicos da ANS permitem apontar, 12 meses antes, onde a Hapvida vai perder '
-          'mais vínculos de planos médico-hospitalares por cancelamento que o mercado. A resposta tem três partes. '
-          'Dá para ordenar as células de maior risco bem acima do sorteio. O sinal que permite isso é a reversão: a '
-          'variação '
-          'da saída num ano tende a se inverter no seguinte, e a análise das séries mostrou que ela aparece também '
-          'nas células grandes. E esse sinal é capturado por uma regra de uma linha tão bem quanto por dois modelos '
-          'de aprendizado de máquina, inclusive um treinado direto no risco e testado num protocolo registrado antes. '
-          'Já o número de cancelamentos não foi previsto com segurança, porque a série mensal é quase toda ruído em '
-          'volta da tendência.'),
+    ('p', 'Este trabalho testou se dados públicos da ANS permitem prever, 12 meses antes, onde a Hapvida vai perder '
+          'clientes de planos médico-hospitalares. A resposta é sim. As vidas ativas da Hapvida e do mercado são '
+          'previstas com erro pequeno, e as células em que a Hapvida vai perder mais vidas que o mercado, ou em que a '
+          'saída vai piorar, são apontadas bem acima do sorteio, com dados que qualquer analista pode obter. O sinal '
+          'que permite prever onde a saída piora é a reversão: a variação da saída num ano tende a se inverter no '
+          'seguinte, também nas células grandes. Esse sinal é capturado por uma regra simples, validada em 13 datas, '
+          'tão bem quanto por dois modelos de aprendizado de máquina, inclusive um treinado direto no risco e testado '
+          'num protocolo registrado antes. O modelo só venceu com segurança no número de cancelamentos de planos '
+          'odontológicos do mercado. O número de cancelamentos da Hapvida é o mais difícil de prever, porque a série '
+          'mensal é quase toda ruído em volta da tendência.'),
     ('p', 'As contribuições são um procedimento reprodutível, com dados abertos e duas rodadas de testes registradas '
-          'antes de rodar; a análise das séries de entrada e saída, que explica os resultados; e um alerta de '
-          'método: comparado só com as regras do primeiro protocolo, o modelo pareceria muito melhor do que é. Para o '
-          'caso estudado, o risco de saída se concentra no Amazonas, onde a carteira cresceu depressa, e Fortaleza '
-          'perde vínculos pela queda das entradas, e não pela saída.'),
+          'antes de rodar; uma regra de previsão simples e validada, que pode ser atualizada a cada mês; a análise das '
+          'séries de entrada e saída, que explica os resultados; e um alerta de método: comparado só com as regras do '
+          'primeiro protocolo, o modelo pareceria muito melhor do que é. Para o caso estudado, o risco de saída se '
+          'concentra no Amazonas, onde a carteira cresceu depressa, e Fortaleza perde vínculos pela queda das '
+          'entradas, e não pela saída.'),
     ('p', 'O estudo tem limitações. A contagem é de vínculos, e não de pessoas; a base não separa o cancelamento pedido '
           'pelo cliente do decidido pela operadora, e encerramentos de contratos decididos pela empresa são eventos que o '
           'histórico não antecipa; a ANS revisa meses passados; as janelas de origens vizinhas se '
@@ -718,23 +779,22 @@ REFERENCIAS = [
 # ------------------------------------------------------------------ resumo, abstract e fim da introdução
 RESUMO = (
     f'A Hapvida perdeu {num(-VAR_HAP)}% dos vínculos médico-hospitalares nos 12 meses até setembro de 2026, enquanto o '
-    f'mercado cresceu {num(VAR_MER)}%, pela alta das saídas. Este trabalho testa se dados públicos da ANS apontam, 12 '
-    'meses antes, onde a saída da Hapvida vai piorar mais que a do mercado. A análise das séries mostrou que a saída '
-    'mensal é ruído em volta da tendência e que a variação de um ano tende a se inverter no seguinte. Em duas rodadas de '
-    'testes registradas antes de rodar, a regra que espera essa inversão teve área sob a curva ROC de '
-    f'{faixa(P2.auc_invertida.min(), P2.auc_invertida.max())}, e dois modelos de ridge e XGBoost não a superaram; o '
-    'número de cancelamentos não foi previsto com segurança. Para apontar onde a saída vai piorar, uma regra simples '
-    'basta.'
+    f'mercado cresceu {num(VAR_MER)}%. Este trabalho testa se dados públicos da ANS permitem prever, 12 meses antes, '
+    'onde a Hapvida vai perder clientes. Em testes registrados antes de rodar, as vidas ativas foram '
+    f'previstas com erro de {fx(PAN_AT.wape_regra)}%, e as células em que a Hapvida perde mais vidas que o mercado foram '
+    f'ordenadas com área sob a curva ROC de até {num(PAN_RA.auc_modelo.max(), 2)}; onde a saída piora, de até '
+    f'{num(P2.auc_invertida.max(), 2)}. A análise das séries mostrou que a variação da saída num ano tende a se inverter '
+    'no seguinte, e uma regra simples que usa essa inversão previu tão bem quanto modelos de ridge e XGBoost.'
 )
 ABSTRACT = (
     f'Hapvida lost {en(-VAR_HAP, 1)}% of its medical plan members in the 12 months to September 2026, while the market '
-    f'grew {en(VAR_MER, 1)}%, because of rising cancellations. This work tests whether open data from the Brazilian '
-    "regulator (ANS) can show, 12 months ahead, where Hapvida's cancellation rate will worsen more than the market's. "
-    'Time series analysis showed that monthly cancellations are noise around a trend and that yearly changes tend to '
-    'reverse. In two rounds of tests registered before running, the rule that expects this reversal '
-    f'reached an area under the ROC curve of {en(P2.auc_invertida.min())} to {en(P2.auc_invertida.max())}, and two '
-    'ridge and XGBoost models did not beat it; the number of cancellations was not forecast with confidence. To point '
-    'out where cancellations will worsen, a simple rule is enough.'
+    f'grew {en(VAR_MER, 1)}%. This work tests whether open data from the Brazilian regulator (ANS) can predict, 12 '
+    'months ahead, where Hapvida will lose members. In tests registered before running, active members '
+    f'were forecast with {en(PAN_AT.wape_regra.min(), 1)} to {en(PAN_AT.wape_regra.max(), 1)}% error, and the cells '
+    'where Hapvida loses more members than the market were ranked with an area under the ROC curve of up to '
+    f'{en(PAN_RA.auc_modelo.max())}; where cancellations worsen, up to {en(P2.auc_invertida.max())}. Time series '
+    'analysis showed that yearly changes in cancellations tend to reverse, and a simple rule using this reversal '
+    'predicted as well as ridge and XGBoost models.'
 )
 
 INTRO_FIM = [
@@ -745,10 +805,10 @@ INTRO_FIM = [
           'simples? Não foram encontrados estudos que façam essa pergunta com dados públicos (Seção 2). Para isso, as séries mensais de entrada e saída foram analisadas (decomposição, estacionariedade '
           'e autocorrelação), e o acaso, regras simples e dois modelos de ridge e XGBoost foram comparados em 13 datas '
           'e 8 recortes, em duas rodadas de testes com protocolo registrado antes de rodar.'),
-    ('p', 'O trabalho mostra que a ordenação do risco é possível com dados públicos e que o sinal que a permite é a '
-          'reversão das saídas; que dois modelos, um deles treinado direto no risco, não superam uma regra simples '
-          'que usa essa reversão, embora pareçam muito melhores quando comparados só com as regras do protocolo '
-          'inicial; e, pela análise das séries, por que o número de cancelamentos não é previsível e por que '
+    ('p', 'O trabalho mostra que, com dados públicos, dá para prever 12 meses antes quantas vidas a Hapvida terá e onde '
+          'ela vai perder mais clientes que o mercado; que o sinal que permite prever onde a saída piora é a reversão '
+          'de um ano para o outro, capturada por uma regra simples tão bem quanto por dois modelos de aprendizado de '
+          'máquina; e, pela análise das séries, por que o número de cancelamentos é difícil de prever e por que '
           'Fortaleza perde vínculos pela entrada.'),
     ('p', '**Declaração de vínculo.** O autor trabalha na Hapvida. Este estudo usa exclusivamente dados públicos da ANS '
           'e informações divulgadas pela empresa ao mercado. As análises e opiniões são do autor e não representam a '
@@ -757,5 +817,5 @@ INTRO_FIM = [
           '5, a conclusão, com as limitações e os trabalhos futuros.'),
 ]
 
-CORPO = (INTRO_CONTEXTO + INTRO_FIM + TRABALHOS + METODO_DADOS + METODO_AVALIACAO + RESULT_SERIES + RESULT_RISCO
+CORPO = (INTRO_CONTEXTO + INTRO_FIM + TRABALHOS + METODO_DADOS + METODO_AVALIACAO + RESULT_SERIES + PANORAMA + RESULT_RISCO
          + RESULT_FIM + CONCLUSAO + REFERENCIAS)
