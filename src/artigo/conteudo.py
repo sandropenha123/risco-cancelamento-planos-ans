@@ -318,7 +318,7 @@ METODO_DADOS = [
           f'células por data, em {num(CEL.ufs.max(), 0)} UFs.'),
     ('h2', '3.3. Análise das séries temporais'),
     ('p', 'A taxa mensal de saída, por 100 vínculos do mês anterior, foi analisada como série '
-          'temporais. A decomposição STL robusta [Cleveland et al. 1990], com período de 12 meses, separa a tendência, '
+          'temporal. A decomposição STL robusta [Cleveland et al. 1990], com período de 12 meses, separa a tendência, '
           'a sazonalidade e o resto, e a força de cada parte vai de 0 a 1 [Hyndman e Athanasopoulos 2021]. Os testes '
           'ADF [Dickey e Fuller 1979] e KPSS [Kwiatkowski et al. 1992] verificam se a série oscila em torno de um '
           'nível, e o de Ljung-Box [Ljung e Box 1978], com 12 defasagens, se um mês ajuda a prever os seguintes. Para '
@@ -369,8 +369,10 @@ METODO_AVALIACAO = [
           'mesma UF não são independentes; foram 1.000 reamostragens na rodada 1 e 2.000 na rodada 2.'),
     ('p', 'Os testes foram feitos em duas rodadas, cada uma com o protocolo escrito e registrado com assinatura digital '
           '(*hash*) dos arquivos antes de rodar, para que nada pudesse ser ajustado depois de ver o resultado. Na '
-          'rodada 1 (22/11/2026), o M1 foi comparado com o acaso e a regra simples em 192 testes. O protocolo incluiu '
-          'também os planos odontológicos, que ficam fora do escopo deste artigo e estão no repositório; a correção de '
+          'rodada 1 (22/11/2026), o M1 foi comparado com o acaso e a regra simples em 192 testes. O protocolo incluiu, além do '
+          'cancelamento, as vidas ativas, as adesões e a razão entre dependentes e titulares e '
+          'também os planos odontológicos; esses testes ficam fora do escopo deste artigo e estão no repositório. A '
+          'correção de '
           'Holm, porém, considera todos os testes da família (48 no risco e 96 no número). Depois dela, percebeu-se que a '
           'persistência invertida, que não estava no protocolo, empatava com o M1. A rodada 2 (27/11/2026) teve então '
           'um único critério de sucesso, definido antes de rodar: o M2 só seria considerado melhor se vencesse a '
@@ -387,15 +389,15 @@ RESULT_SERIES = [
           f'período; no mercado, a saída foi de {num(MS26)}. A Figura 2 mostra a mesma taxa mês a mês, com a tendência '
           'estimada pela STL, e a Tabela 3 resume os testes.'),
     ('fig', FIG + 'fig2_series_stl.png', 12.5,
-     'Figura 2. Taxa mensal de saída por 100 vínculos do mês anterior (linha fina) e tendência da '
+     'Figura 2. Taxa mensal de saída por 100 vínculos do mês anterior (linhas finas) e tendência da '
      'decomposição STL (linhas grossas), na Hapvida e no mercado, no Brasil'),
-    ('tab', tab_series('Tabela 3. Diagnóstico das séries mensais de médico-hospitalar (testes a 5%; Ljung-Box com 12 '
+    ('tab', tab_series('Tabela 3. Diagnóstico das séries mensais de saída, médico-hospitalar (testes a 5%; Ljung-Box com 12 '
                        'defasagens)')),
     ('p', f'A tendência da saída da Hapvida passou de {num(SH.tendencia_2024_09, 2)} para '
           f'{num(SH.tendencia_2026_09, 2)} por 100 vínculos por mês, enquanto a do mercado foi de '
           f'{num(SM.tendencia_2024_09, 2)} para {num(SM.tendencia_2026_09, 2)}. Em volta dessa tendência, a saída '
           f'mensal não tem memória: a autocorrelação de um mês é de {num(SH.acf1, 2)}, e o Ljung-Box não rejeita o '
-          f'ruído (p = {pval(SH.ljungbox_p12)}), e a sazonalidade é fraca ({num(SH.forca_sazonal, 2)}). O ADF rejeita '
+          f'ruído (p = {pval(SH.ljungbox_p12)}); a sazonalidade é fraca ({num(SH.forca_sazonal, 2)}). O ADF rejeita '
           'a raiz unitária e o KPSS não rejeita a estacionariedade: a taxa oscila em torno de um nível que muda '
           'devagar. Para a previsão, isso quer dizer que o número de cancelamentos de um mês é quase todo ruído em '
           'volta da tendência.'),
@@ -406,8 +408,8 @@ RESULT_SERIES = [
           f'plano empresarial e {num(dec("uf", "SP"))} de São Paulo; a saída subiu em todas as faixas etárias.'),
     ('p', 'Por fim, a variação da taxa de saída de uma célula num ano tende a se inverter no ano seguinte. A correlação '
           f'de Spearman entre as duas variações foi de {num(RH.spearman, 2)} na Hapvida e de {num(RM.spearman, 2)} no '
-          f'mercado, e de {num(RH4.spearman, 2)} no quarto de células maiores da Hapvida (mediana de '
-          f'{mil(RH4.ativos_mediana, 0)} mil vínculos). Por isso a reversão não é só ruído de células pequenas; parte é '
+          f'mercado; no quarto de células maiores da Hapvida (mediana de '
+          f'{mil(RH4.ativos_mediana, 0)} mil vínculos), foi de {num(RH4.spearman, 2)}. Por isso a reversão não é só ruído de células pequenas; parte é '
           'regressão à média [Barnett et al. 2005], e parte parece ser dinâmica real da carteira. Esse é o sinal que os '
           'métodos de risco podem aproveitar.'),
 ]
@@ -512,7 +514,8 @@ RESULT_RISCO = [
     ('h2', '4.2. Risco de cancelamento'),
     ('p', f'Na rodada 1, o M1 teve nota de ordenação {entre(RC1.auc_modelo.min(), RC1.auc_modelo.max())} nos oito '
           f'recortes, contra {faixa(RC1.auc_regra.min(), RC1.auc_regra.max())} da regra simples, e passou nas quatro '
-          'condições contra o acaso e a regra nos quatro recortes cruzados, com valor p corrigido de '
+          'condições contra o acaso e a regra nos quatro recortes que combinam duas ou três aberturas, com valor p '
+          'corrigido de '
           f'{pval(RC1.loc[CRUZADOS, "mr_p_holm"].max())}, no limite da resolução do teste. A regra simples fica perto do '
           'sorteio porque foi escolhida pelo erro no número, e não para ordenar. A persistência teve nota '
           f'{entre(RC1.auc_persistencia.min(), RC1.auc_persistencia.max())}, bem abaixo do sorteio, como a reversão da '
@@ -569,7 +572,7 @@ RESULT_RISCO = [
           f'{int(ERR_TOP.loc["M1", "acerto"])}, o M2 {int(ERR_TOP.loc["M2", "acerto"])} e a invertida '
           f'{int(ERR_TOP.loc["invertida", "acerto"])}. Dos {int(ERR_TOP.loc["invertida", "alarme falso"])} alarmes '
           f'falsos da invertida, {int(F_INV.iloc[0])} foram no {UF_LONGO[F_INV.index[0]]}: células cuja saída tinha '
-          'caído e que não voltaram a piorar, provavelmente porque a carteira do estado cresceu com contratos novos. '
+          'caído e que não voltaram a piorar. '
           'Os alarmes falsos do M2 se espalharam mais (' + ', '.join(f'{UF_LONGO[u]}, {int(n)}' for u, n in F_M2.items())
           + f'). Os alarmes falsos não foram quase acertos: o escore real mediano deles foi de {num(FALSO_MED["M2"], 1)} '
           f'pontos no M2 e de {num(FALSO_MED["invertida"], 1)} na invertida, longe do limite de zero.'),
@@ -580,7 +583,7 @@ PERDEU_ULTIMA = int((NC.ma_ultima < 0).sum())
 assert not NC.veredito.str.startswith('MODELO').any()
 ADER = RISCO1[RISCO1.medida.eq('aderidos')]
 _p = pd.read_parquet(f'{R2}/previsao_2027_rodada2.parquet')
-_p = _p[_p.corte.eq('idade x vinculo') & _p.valido].copy()
+_p = _p[_p.corte.eq('idade x vinculo') & _p.valido & _p.uf.ne('FOR')].copy()
 _p['pos'] = _p.escore_invertida.rank(ascending=False, method='first')
 UF_TOP10PCT_AM = int(_p[_p.pos <= LR.dez_pct].uf.eq('AM').sum())
 PLU = {'titular': 'titulares', 'dependente': 'dependentes'}
@@ -632,7 +635,7 @@ CONCLUSAO = [
           'num protocolo registrado antes. O número de cancelamentos da Hapvida é o mais difícil de prever, porque a série '
           'mensal é quase toda ruído em volta da tendência.'),
     ('p', 'As contribuições são um procedimento reprodutível, com dados abertos e duas rodadas de testes registradas '
-          'antes de rodar; uma regra de previsão simples e validada, que pode ser atualizada a cada mês; a análise das '
+          'antes de rodar; uma regra de previsão simples e validada, que pode ser atualizada a cada mês; a análise da '
           'série de saída, que explica os resultados; e um alerta de método: comparado só com as regras do '
           'primeiro protocolo, o modelo pareceria muito melhor do que é. Para o caso estudado, o risco de saída se '
           'concentra no Amazonas, onde a carteira cresceu depressa.'),

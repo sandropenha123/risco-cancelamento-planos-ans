@@ -30,7 +30,8 @@ for g, rot in (('Hapvida', 'hap'), ('Demais', 'mer')):
     p[f'{rot}_ativos'] = q[t]
     p[f'{rot}_saida_ate_2025'] = c.base(g, t - 12) / q[t - 24].clip(100) * 100
     p[f'{rot}_saida_ate_2026'] = c.base(g, t) / q[t - 12].clip(100) * 100
-v = p[p.valido].copy()
+# Fortaleza fica fora, como no treino e nas medidas (o Ceará já a inclui)
+v = p[p.valido & p.uf.ne('FOR')].copy()
 for k in ('invertida', 'M2', 'M1'):
     v[f'pos_{k}'] = v[f'escore_{k}'].rank(ascending=False, method='first').astype(int)
 dez = int(np.ceil(len(v) * 0.10))
@@ -46,14 +47,9 @@ print('\nnas 10 primeiras da regra invertida: no topo 10% do M2', int(top.no_top
       int(top.no_topo10pct_M1.sum()))
 print('\nnúcleo: células no topo 10% dos três métodos:', len(nucleo))
 print(nucleo[['uf', 'faixa', 'vinculo', 'hap_ativos', 'pos_invertida', 'pos_M2', 'pos_M1']].to_string(index=False))
-f = v[v.uf.eq('FOR')]
-print('\nFortaleza: melhor posição na regra invertida', int(f.pos_invertida.min()), 'de', len(v), '| no M2',
-      int(f.pos_M2.min()), '| no M1', int(f.pos_M1.min()), '| células da cidade', len(f))
 print('UFs entre os 10% de maior escore da regra invertida:', v[v.pos_invertida <= dez].uf.value_counts().to_dict())
 top.to_csv(f'{RAIZ}/artigo/versao5/dados/lista_2027_invertida_top10.csv', index=False, encoding='utf-8-sig')
 nucleo.to_csv(f'{RAIZ}/artigo/versao5/dados/lista_2027_nucleo.csv', index=False, encoding='utf-8-sig')
 pd.DataFrame([{'validas': len(v), 'dez_pct': dez, 'top10_no_M2': int(top.no_topo10pct_M2.sum()),
-               'top10_no_M1': int(top.no_topo10pct_M1.sum()), 'nucleo': len(nucleo),
-               'for_pos_invertida': int(f.pos_invertida.min()), 'for_pos_M2': int(f.pos_M2.min()),
-               'for_pos_M1': int(f.pos_M1.min()), 'for_celulas': len(f)}]).to_csv(
+               'top10_no_M1': int(top.no_topo10pct_M1.sum()), 'nucleo': len(nucleo)}]).to_csv(
     f'{RAIZ}/artigo/versao5/dados/lista_2027_resumo.csv', index=False, encoding='utf-8-sig')
