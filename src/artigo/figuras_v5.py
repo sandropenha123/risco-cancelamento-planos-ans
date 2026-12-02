@@ -73,9 +73,9 @@ TETO = {'entrada': 6.0, 'saida': 5.0}
 def figura_series():
     s = pd.read_csv(f'{AUD}/series_stl.csv')
     s['data'] = pd.to_datetime(s.mes + '-01')
-    fig, axs = plt.subplots(2, 1, figsize=(4.6, 3.9), sharex=True, squeeze=False)
+    fig, axs = plt.subplots(1, 1, figsize=(5.2, 2.6), squeeze=False)
     for j, local in enumerate(('Brasil',)):
-        for i, (taxa, rot) in enumerate((('entrada', 'Entradas por 100 vínculos'), ('saida', 'Saídas por 100 vínculos'))):
+        for i, (taxa, rot) in enumerate((('saida', 'Saídas por 100 vínculos'),)):
             ax = axs[i, j]
             for g, cor, nome in (('Demais', CINZA, 'Mercado'), ('Hapvida', AZUL, 'Hapvida')):
                 x = s[s.local.eq(local) & s.grupo.eq(g) & s.taxa.eq(taxa)]
