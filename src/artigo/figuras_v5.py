@@ -36,13 +36,13 @@ def br(v, casas=1):
 def figura_processo():
     etapas = [
         ('Dados da ANS', '65 meses (05/2021 a\n09/2026) e operadoras'),
-        ('Preparação', 'Hapvida x mercado;\nsem transferências'),
+        ('Preparação', 'Hapvida x mercado; retira\ntransferência de carteira'),
         ('Células', 'UF x contratação\nx idade x vínculo'),
         ('Séries temporais', 'STL, ADF, KPSS,\nLjung-Box, reversão'),
         ('Origens móveis', '13 datas mensais;\nprevisão de 12 meses'),
         ('Concorrentes', 'acaso, regras, persis-\ntência, M1 e M2'),
         ('Avaliação', 'AUC, topo 10, WAPE;\ncritérios e Holm'),
-        ('Lista de 09/2027', 'células de maior\nrisco; Fortaleza'),
+        ('Lista de 09/2027', 'células de maior risco\ne o caso Fortaleza'),
     ]
     fig, ax = plt.subplots(figsize=(7.0, 2.3))
     ax.set_xlim(0, 4)

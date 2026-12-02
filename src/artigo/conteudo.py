@@ -371,14 +371,16 @@ METODO_AVALIACAO = [
           'corrigido pelo método de Holm [Holm 1979] para o número de testes, fica abaixo de 0,05; (3) o método vence '
           'em pelo menos 9 das 13 origens; e (4) não perde na mais recente. A reamostragem é por UF porque células da '
           'mesma UF não são independentes; foram 1.000 reamostragens na rodada 1 e 2.000 na rodada 2.'),
-    ('p', 'Os testes foram feitos em duas rodadas, cada uma com protocolo escrito e registrado, com assinatura digital '
-          '(*hash*) dos arquivos, antes de rodar. A rodada 1 (22/11/2026) comparou o M1 com o acaso e a regra simples, '
-          'nos planos médico-hospitalares e odontológicos, num total de 192 testes; aqui só os médico-hospitalares '
-          'são discutidos, e a correção de Holm considera todos os testes da família (48 no risco e 96 no número). '
-          'Depois dela, notou-se que a persistência invertida, que não estava no protocolo, empatava com o M1. A '
-          'rodada 2 (27/11/2026) foi então registrada para dar ao M2 uma chance justa contra essa regra, nos 8 '
-          'recortes e com correção para 8 testes. Ela usa as mesmas origens e foi desenhada sabendo da reversão, e '
-          'por isso não é um teste independente: o teste realmente novo serão os dados de 2027.'),
+    ('p', 'Os testes foram feitos em duas rodadas, cada uma com o protocolo escrito e registrado com assinatura digital '
+          '(*hash*) dos arquivos antes de rodar, para que nada pudesse ser ajustado depois de ver o resultado. Na '
+          'rodada 1 (22/11/2026), o M1 foi comparado com o acaso e a regra simples, nos planos médico-hospitalares e '
+          'odontológicos, num total de 192 testes; aqui só os médico-hospitalares são discutidos, e a correção de '
+          'Holm considera todos os testes da família (48 no risco e 96 no número). Depois dela, percebeu-se que a '
+          'persistência invertida, que não estava no protocolo, empatava com o M1. A rodada 2 (27/11/2026) teve então '
+          'um único critério de sucesso, definido antes de rodar: o M2 só seria considerado melhor se vencesse a '
+          'persistência invertida nas mesmas quatro condições acima, com a correção de Holm para os 8 recortes. Como '
+          'usa as mesmas 13 origens e foi desenhada já sabendo da reversão, a rodada 2 não é um teste independente; o '
+          'teste realmente novo serão os dados de 2027.'),
 ]
 
 RESULT_SERIES = [
