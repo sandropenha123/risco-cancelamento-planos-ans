@@ -14,8 +14,7 @@ modelo de aprendizado de máquina faz isso melhor que regras simples?
   direto no risco e testado num protocolo registrado antes de rodar.
 - O número de cancelamentos não é previsível com segurança, porque a série mensal é ruído em volta da tendência.
 
-**Declaração:** o autor trabalha na Hapvida. Só foram usados dados públicos da ANS e informações divulgadas pela
-empresa ao mercado. As demais operadoras aparecem somadas, sem identificação.
+Só foram usados dados públicos da ANS. As demais operadoras aparecem somadas, sem identificação.
 
 ## Dados
 

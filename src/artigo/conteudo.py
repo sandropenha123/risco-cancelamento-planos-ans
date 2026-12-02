@@ -212,9 +212,7 @@ def tab_series(legenda):
     for (local, g, taxa, rot) in (('Brasil', 'Hapvida', 'saida', 'Saída, Hapvida, Brasil'),
                                   ('Brasil', 'Demais', 'saida', 'Saída, mercado, Brasil'),
                                   ('Brasil', 'Hapvida', 'entrada', 'Entrada, Hapvida, Brasil'),
-                                  ('Brasil', 'Demais', 'entrada', 'Entrada, mercado, Brasil'),
-                                  ('Fortaleza', 'Hapvida', 'saida', 'Saída, Hapvida, Fortaleza'),
-                                  ('Fortaleza', 'Hapvida', 'entrada', 'Entrada, Hapvida, Fortaleza')):
+                                  ('Brasil', 'Demais', 'entrada', 'Entrada, mercado, Brasil')):
         r = sd(local, g, taxa)
         kp = '≥ 0,10' if r.kpss_p_nivel >= 0.1 else pval(r.kpss_p_nivel)
         linhas.append([rot, num(r.media, 2), f'{num(r.tendencia_2024_09, 2)} → {num(r.tendencia_2026_09, 2)}',
@@ -298,8 +296,7 @@ METODO_DADOS = [
     ('p', 'O grupo Hapvida reúne os registros de operadora cujo contato, no cadastro de operadoras ativas e canceladas '
           'da ANS [ANS 2026b], usa endereço do grupo (hapvida.com.br ou intermedica.com.br): 6 registros ativos e 41 '
           'incorporados, que contam como parte do grupo em todo o período. O mercado é a soma de todas as outras '
-          'operadoras, sem identificação. Fortaleza foi separada do restante do Ceará pelo município e analisada como caso à parte porque é onde a '
-          f'Hapvida tem mais peso: {num(FOR_SHARE)}% dos vínculos da cidade, contra {num(BR_SHARE)}% no país. Somados por mês, '
+          'operadoras, sem identificação. Somados por mês, '
           'UF, local, grupo, cobertura, contratação, faixa e vínculo, os dados viram uma tabela de '
           f'{mil(NV5["cubo_linhas"], 0)} mil linhas.'),
     ('h2', '3.2. Pré-processamento'),
@@ -318,8 +315,7 @@ METODO_DADOS = [
           'numa data se, nos '
           'dois grupos, tem pelo menos 1.000 vínculos ativos e 100 cancelamentos nos 12 meses anteriores; na previsão '
           f'do número, basta a Hapvida. São de {num(CEL.celulas_media.min(), 0)} a {num(CEL.celulas_media.max(), 0)} '
-          f'células por data, em {num(CEL.ufs.max(), 0)} UFs. Fortaleza recebe previsões, mas fica fora do treino e das '
-          'medidas, para não contar o Ceará duas vezes.'),
+          f'células por data, em {num(CEL.ufs.max(), 0)} UFs.'),
     ('h2', '3.3. Análise das séries temporais'),
     ('p', 'As taxas mensais de entrada e de saída, por 100 vínculos do mês anterior, foram analisadas como séries '
           'temporais. A decomposição STL robusta [Cleveland et al. 1990], com período de 12 meses, separa a tendência, '
@@ -390,9 +386,9 @@ RESULT_SERIES = [
           f'{num(VAR_MER)}%. A saída da Hapvida subiu de {num(S25)} para {num(S26)} por 100 vínculos do início do '
           f'período, e a entrada ficou em {num(E26)}; no mercado, foram {num(ME26)} e {num(MS26)}. A Figura 2 mostra '
           'as mesmas taxas mês a mês, com a tendência estimada pela STL, e a Tabela 3 resume os testes.'),
-    ('fig', FIG + 'fig2_series_stl.png', 13.5,
+    ('fig', FIG + 'fig2_series_stl.png', 9.5,
      'Figura 2. Taxas mensais de entrada e de saída por 100 vínculos do mês anterior (linhas finas) e tendência da '
-     'decomposição STL (linhas grossas), na Hapvida e no mercado, no Brasil e em Fortaleza'),
+     'decomposição STL (linhas grossas), na Hapvida e no mercado, no Brasil'),
     ('tab', tab_series('Tabela 3. Diagnóstico das séries mensais de médico-hospitalar (testes a 5%; Ljung-Box com 12 '
                        'defasagens)')),
     ('p', f'A tendência da saída da Hapvida passou de {num(SH.tendencia_2024_09, 2)} para '
@@ -410,15 +406,6 @@ RESULT_SERIES = [
           f'2026, foram {mil(D_JUL_SET)} mil a mais. Dos {num(SUBIDA)} pontos de aumento da '
           f'saída, {num(dec("vinculo", "titular"))} vieram de titulares, {num(dec("contratacao", "empresarial"))} do '
           f'plano empresarial e {num(dec("uf", "SP"))} de São Paulo; a saída subiu em todas as faixas etárias.'),
-    ('p', f'Fortaleza mostra outro padrão. A Hapvida tinha {mil(FH26)} mil vínculos na cidade em setembro de 2026, '
-          f'{num(-FVAR)}% a menos que um ano antes, e o mercado, {mil(FM26)} mil, com alta de {num(FMVAR)}%. Ali, a '
-          f'saída ficou estável (tendência de {num(FSH.tendencia_2024_09, 2)} e {num(FSH.tendencia_2026_09, 2)} por mês), '
-          f'e a entrada caiu: a tendência foi de {num(FEH.tendencia_2024_09, 2)} para {num(FEH.tendencia_2026_09, 2)} '
-          f'por mês, e a soma de 12 meses, de {num(FE25)} para {num(FE26)} por 100. A série de entradas tem dois picos '
-          f'de dezembro (Figura 2): {mil(NV5["FOR_entradas_2021-12"], 1)} mil entradas em 2021 e '
-          f'{mil(NV5["FOR_entradas_2023-12"], 1)} mil em 2023, '
-          f'{num(NV5["FOR_entradas_2023-12_empresarial_pct"], 0)}% em planos empresariais, sem transferência de '
-          'carteira, que explicam a alternância de anos fortes e fracos nas entradas anuais.'),
     ('p', 'Por fim, a variação da taxa de saída de uma célula num ano tende a se inverter no ano seguinte. A correlação '
           f'de Spearman entre as duas variações foi de {num(RH.spearman, 2)} na Hapvida e de {num(RM.spearman, 2)} no '
           f'mercado, e de {num(RH4.spearman, 2)} no quarto de células maiores da Hapvida (mediana de '
@@ -559,7 +546,7 @@ PANORAMA = [
     ('h2', '4.2. Panorama: o que dá para prever'),
     ('p', 'Perder clientes é o saldo entre quem entra e quem sai. Por isso, antes do foco na saída, a Tabela 4 resume as '
           'três medidas nos testes de médico-hospitalar da rodada 1: as vidas ativas, que mostram o resultado final, '
-          'as entradas, que explicam o caso de Fortaleza, e os cancelamentos, o foco do estudo. Com dados públicos, '
+          'as entradas, a outra metade do saldo, e os cancelamentos, o foco do estudo. Com dados públicos, '
           f'muita coisa é previsível 12 meses à frente. As vidas ativas da Hapvida são previstas com erro de {fx(PAN_AT.wape_regra)}% pela regra simples, e '
           f'as do mercado com {fx(PAN_ATM.wape_regra)}%. Onde a Hapvida vai perder mais vidas que o mercado é apontado '
           f'com nota de até {num(PAN_RA.auc_modelo.max(), 2)}, e onde a entrada vai cair, com nota de até '
@@ -662,7 +649,7 @@ RESULT_FIM = [
           'é estável de uma origem para outra.'),
     ('tab', tab_numero('Tabela 7. Número de cancelamentos da Hapvida em 12 meses: erro do acaso, da regra e do M1, e '
                        'comparação do M1 com o acaso (valor p corrigido para 96 testes)')),
-    ('h2', '4.7. Lista de risco para 2027 e o caso de Fortaleza'),
+    ('h2', '4.7. Lista de risco para 2027'),
     ('p', 'Como o M2 não venceu no recorte de idade e vínculo, a lista de 2027 usa, pela regra registrada antes da '
           'rodada 2, a persistência invertida, calculada com os dados até setembro de 2026 (Tabela 8). Ela aponta '
           'células em que a saída da Hapvida caiu no último ano, ou subiu menos que a do mercado, e que por isso tendem '
@@ -680,13 +667,6 @@ RESULT_FIM = [
     ('tab', tab_lista('Tabela 8. As dez células de maior risco para os 12 meses até 09/2027 pela persistência '
                       'invertida, recorte de idade e vínculo, com a posição de cada uma no M2 e no M1 (entre '
                       f'{num(LR.validas, 0)} células)')),
-    ('p', f'Fortaleza não entra no topo de 10% de nenhum método: a melhor posição de uma das {num(LR.for_celulas, 0)} '
-          f'células da cidade foi a {num(LR.for_pos_invertida, 0)}ª na invertida, a {num(LR.for_pos_M2, 0)}ª no M2 e a '
-          f'{num(LR.for_pos_M1, 0)}ª no M1. Isso confirma a Seção 4.1: em Fortaleza, a perda vem da queda das '
-          'entradas, e não da alta das saídas. Para o risco de queda das entradas, os métodos ordenam bem as células '
-          f'(nota {entre(ADER.auc_modelo.min(), ADER.auc_modelo.max())} no M1 e '
-          f'{entre(ADER.auc_regra.min(), ADER.auc_regra.max())} na regra simples, na rodada 1), sem vantagem segura do '
-          'modelo, e o acompanhamento da cidade pode ser feito com a regra.'),
 ]
 
 CONCLUSAO = [
@@ -704,15 +684,14 @@ CONCLUSAO = [
           'antes de rodar; uma regra de previsão simples e validada, que pode ser atualizada a cada mês; a análise das '
           'séries de entrada e saída, que explica os resultados; e um alerta de método: comparado só com as regras do '
           'primeiro protocolo, o modelo pareceria muito melhor do que é. Para o caso estudado, o risco de saída se '
-          'concentra no Amazonas, onde a carteira cresceu depressa, e Fortaleza perde vínculos pela queda das '
-          'entradas, e não pela saída.'),
+          'concentra no Amazonas, onde a carteira cresceu depressa.'),
     ('p', 'O estudo tem limitações. A contagem é de vínculos, e não de pessoas; a base não separa o cancelamento pedido '
           'pelo cliente do decidido pela operadora, e encerramentos de contratos decididos pela empresa são eventos que o '
           'histórico não antecipa; a ANS revisa meses passados; as janelas de origens vizinhas se '
           'sobrepõem, e os valores p são aproximados; a rodada 2 usou as mesmas origens da primeira; e o estudo mostra '
           'onde o risco é maior, mas não por quê. Como trabalhos futuros, propõe-se testar a lista com os dados reais '
           'de 2027, o teste de fato independente; separar os cancelamentos decididos pela operadora quando houver '
-          'informação pública; estudar as entradas, que explicam o caso de Fortaleza; e descer ao nível de município.'),
+          'informação pública; estudar as entradas, a outra metade do saldo de clientes; e descer ao nível de município.'),
     ('h1', '6. Links'),
     ('bullet', 'Link para o vídeo da apresentação: [inserir o link do vídeo após a gravação]'),
     ('bullet', 'Link para o repositório do projeto (códigos, protocolos e resultados): '
@@ -806,11 +785,8 @@ INTRO_FIM = [
     ('p', 'O trabalho mostra que, com dados públicos, dá para prever 12 meses antes quantas vidas a Hapvida terá e onde '
           'ela vai perder mais clientes que o mercado; que o sinal que permite prever onde a saída piora é a reversão '
           'de um ano para o outro, capturada por uma regra simples tão bem quanto por dois modelos de aprendizado de '
-          'máquina; e, pela análise das séries, por que o número de cancelamentos é difícil de prever e por que '
-          'Fortaleza perde vínculos pela entrada.'),
-    ('p', '**Declaração de vínculo.** O autor trabalha na Hapvida. Este estudo usa exclusivamente dados públicos da ANS. '
-          'As análises e opiniões são do autor e não representam a '
-          'posição da empresa. As demais operadoras aparecem somadas, como mercado, sem identificação.'),
+          'máquina; e, pela análise das séries, por que o número de cancelamentos é difícil de prever. O estudo usa só '
+          'dados públicos da ANS, e as demais operadoras aparecem somadas, como mercado, sem identificação.'),
     ('p', 'A Seção 2 apresenta os trabalhos relacionados; a Seção 3, a metodologia; a Seção 4, os resultados; e a Seção '
           '5, a conclusão, com as limitações e os trabalhos futuros.'),
 ]

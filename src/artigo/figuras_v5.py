@@ -42,7 +42,7 @@ def figura_processo():
         ('Origens móveis', '13 datas mensais;\nprevisão de 12 meses'),
         ('Concorrentes', 'acaso, regras, persis-\ntência, M1 e M2'),
         ('Avaliação', 'AUC, topo 10, WAPE;\ncritérios e Holm'),
-        ('Lista de 09/2027', 'células de maior risco\ne o caso Fortaleza'),
+        ('Lista de 09/2027', 'células de maior\nrisco de saída'),
     ]
     fig, ax = plt.subplots(figsize=(7.0, 2.3))
     ax.set_xlim(0, 4)
@@ -73,8 +73,8 @@ TETO = {'entrada': 6.0, 'saida': 5.0}
 def figura_series():
     s = pd.read_csv(f'{AUD}/series_stl.csv')
     s['data'] = pd.to_datetime(s.mes + '-01')
-    fig, axs = plt.subplots(2, 2, figsize=(6.4, 3.9), sharex=True)
-    for j, local in enumerate(('Brasil', 'Fortaleza')):
+    fig, axs = plt.subplots(2, 1, figsize=(4.6, 3.9), sharex=True, squeeze=False)
+    for j, local in enumerate(('Brasil',)):
         for i, (taxa, rot) in enumerate((('entrada', 'Entradas por 100 vínculos'), ('saida', 'Saídas por 100 vínculos'))):
             ax = axs[i, j]
             for g, cor, nome in (('Demais', CINZA, 'Mercado'), ('Hapvida', AZUL, 'Hapvida')):
@@ -92,7 +92,7 @@ def figura_series():
                 ax.set_title(local, fontsize=9, color=TINTA, loc='left', fontweight='bold')
             if j == 0:
                 ax.set_ylabel(rot + '\npor mês', fontsize=7.5)
-    for ax in axs[1]:
+    for ax in axs[-1]:
         ax.tick_params(axis='x', labelsize=7)
     h, l = axs[0, 0].get_legend_handles_labels()
     fig.legend(h, l, loc='upper center', ncol=2, bbox_to_anchor=(0.55, 1.04), fontsize=8)
