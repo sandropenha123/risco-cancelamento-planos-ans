@@ -161,6 +161,8 @@ MESES = {'01': 'janeiro', '02': 'fevereiro', '03': 'março', '04': 'abril', '05'
 def mes(v):
     return MESES[f'{int(v):02d}']
 NV5 = dict(pd.read_csv(f'{D5}/numeros_v5.csv').values)
+FOR_SHARE = FH26 / (FH26 + FM26) * 100
+BR_SHARE = HAP26 / TOTAL26 * 100
 
 
 # ------------------------------------------------------------------ tabelas que não dependem da rodada 2
@@ -296,7 +298,8 @@ METODO_DADOS = [
     ('p', 'O grupo Hapvida reúne os registros de operadora cujo contato, no cadastro de operadoras ativas e canceladas '
           'da ANS [ANS 2026b], usa endereço do grupo (hapvida.com.br ou intermedica.com.br): 6 registros ativos e 41 '
           'incorporados, que contam como parte do grupo em todo o período. O mercado é a soma de todas as outras '
-          'operadoras, sem identificação. Fortaleza foi separada do restante do Ceará pelo município. Somados por mês, '
+          'operadoras, sem identificação. Fortaleza foi separada do restante do Ceará pelo município e analisada como caso à parte porque é onde a '
+          f'Hapvida tem mais peso: {num(FOR_SHARE)}% dos vínculos da cidade, contra {num(BR_SHARE)}% no país. Somados por mês, '
           'UF, local, grupo, cobertura, contratação, faixa e vínculo, os dados viram uma tabela de '
           f'{mil(NV5["cubo_linhas"], 0)} mil linhas.'),
     ('h2', '3.2. Pré-processamento'),
@@ -810,8 +813,8 @@ INTRO_FIM = [
           'de um ano para o outro, capturada por uma regra simples tão bem quanto por dois modelos de aprendizado de '
           'máquina; e, pela análise das séries, por que o número de cancelamentos é difícil de prever e por que '
           'Fortaleza perde vínculos pela entrada.'),
-    ('p', '**Declaração de vínculo.** O autor trabalha na Hapvida. Este estudo usa exclusivamente dados públicos da ANS '
-          'e informações divulgadas pela empresa ao mercado. As análises e opiniões são do autor e não representam a '
+    ('p', '**Declaração de vínculo.** O autor trabalha na Hapvida. Este estudo usa exclusivamente dados públicos da ANS. '
+          'As análises e opiniões são do autor e não representam a '
           'posição da empresa. As demais operadoras aparecem somadas, como mercado, sem identificação.'),
     ('p', 'A Seção 2 apresenta os trabalhos relacionados; a Seção 3, a metodologia; a Seção 4, os resultados; e a Seção '
           '5, a conclusão, com as limitações e os trabalhos futuros.'),
