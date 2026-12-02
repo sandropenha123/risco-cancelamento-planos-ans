@@ -373,9 +373,9 @@ METODO_AVALIACAO = [
           'mesma UF não são independentes; foram 1.000 reamostragens na rodada 1 e 2.000 na rodada 2.'),
     ('p', 'Os testes foram feitos em duas rodadas, cada uma com o protocolo escrito e registrado com assinatura digital '
           '(*hash*) dos arquivos antes de rodar, para que nada pudesse ser ajustado depois de ver o resultado. Na '
-          'rodada 1 (22/11/2026), o M1 foi comparado com o acaso e a regra simples, nos planos médico-hospitalares e '
-          'odontológicos, num total de 192 testes; aqui só os médico-hospitalares são discutidos, e a correção de '
-          'Holm considera todos os testes da família (48 no risco e 96 no número). Depois dela, percebeu-se que a '
+          'rodada 1 (22/11/2026), o M1 foi comparado com o acaso e a regra simples em 192 testes. O protocolo incluiu '
+          'também os planos odontológicos, que ficam fora do escopo deste artigo e estão no repositório; a correção de '
+          'Holm, porém, considera todos os testes da família (48 no risco e 96 no número). Depois dela, percebeu-se que a '
           'persistência invertida, que não estava no protocolo, empatava com o M1. A rodada 2 (27/11/2026) teve então '
           'um único critério de sucesso, definido antes de rodar: o M2 só seria considerado melhor se vencesse a '
           'persistência invertida nas mesmas quatro condições acima, com a correção de Holm para os 8 recortes. Como '
@@ -549,29 +549,23 @@ def tab_panorama(legenda):
                            ('Onde a saída da Hapvida piora mais', 'cancelados', 'regra invertida e modelos, empatados')):
         x = _r(med)
         L.append([rot, 'AUC', '0,50', fx(x.auc_regra, 2), fx(x.auc_modelo, 2), quem])
-    x = _n('odonto', 'cancelados', 'Demais')
-    L.append(['Cancelamentos odontológicos do mercado', 'WAPE (%)', fx(x.wape_acaso), fx(x.wape_regra),
-              fx(x.wape_modelo), f'modelo, com segurança em {int((x.veredito == "MODELO JUSTIFICADO").sum())} recortes'])
     return {'legenda': legenda, 'larguras': [2500, 850, 1000, 1100, 1100, 1950], 'linhas': L, 'fonte': 16, 'espaco': 10}
 
 
 PAN_AT = _n('saude', 'ativos', 'Hapvida')
 PAN_ATM = _n('saude', 'ativos', 'Demais')
 PAN_RA = _r('ativos')
-PAN_OD = _n('odonto', 'cancelados', 'Demais')
 PANORAMA = [
     ('h2', '4.2. Panorama: o que dá para prever'),
-    ('p', 'A Tabela 4 resume os testes de médico-hospitalar da rodada 1, nos oito recortes, e o único cenário de todo o '
-          'protocolo em que o modelo venceu com segurança. Com dados públicos, muita coisa é previsível 12 meses à '
-          f'frente. As vidas ativas da Hapvida são previstas com erro de {fx(PAN_AT.wape_regra)}% pela regra simples, e '
+    ('p', 'Perder clientes é o saldo entre quem entra e quem sai. Por isso, antes do foco na saída, a Tabela 4 resume as '
+          'três medidas nos testes de médico-hospitalar da rodada 1: as vidas ativas, que mostram o resultado final, '
+          'as entradas, que explicam o caso de Fortaleza, e os cancelamentos, o foco do estudo. Com dados públicos, '
+          f'muita coisa é previsível 12 meses à frente. As vidas ativas da Hapvida são previstas com erro de {fx(PAN_AT.wape_regra)}% pela regra simples, e '
           f'as do mercado com {fx(PAN_ATM.wape_regra)}%. Onde a Hapvida vai perder mais vidas que o mercado é apontado '
           f'com nota de até {num(PAN_RA.auc_modelo.max(), 2)}, e onde a entrada vai cair, com nota de até '
           f'{num(_r("aderidos").auc_modelo.max(), 2)}. Em quase todos esses casos, porém, uma regra simples já faz o '
-          'trabalho, e o modelo não acrescenta com segurança. A exceção é o número de cancelamentos de planos '
-          f'odontológicos do mercado, em que o modelo errou {fx(PAN_OD.wape_modelo)}%, contra {fx(PAN_OD.wape_regra)}% '
-          f'da regra e {fx(PAN_OD.wape_acaso)}% do acaso, e passou em todos os critérios em '
-          f'{int((PAN_OD.veredito == "MODELO JUSTIFICADO").sum())} recortes. As seções seguintes detalham o risco de '
-          'cancelamento da Hapvida, o cenário principal.'),
+          'trabalho, e o modelo não acrescenta com segurança. As seções seguintes detalham o risco de cancelamento da '
+          'Hapvida, o cenário principal.'),
     ('tab', tab_panorama('Tabela 4. Panorama da rodada 1: erro (WAPE, menor é melhor) ou nota de ordenação (AUC, '
                          'maior é melhor) nos oito recortes, de cada concorrente')),
 ]
@@ -704,8 +698,7 @@ CONCLUSAO = [
           'que permite prever onde a saída piora é a reversão: a variação da saída num ano tende a se inverter no '
           'seguinte, também nas células grandes. Esse sinal é capturado por uma regra simples, validada em 13 datas, '
           'tão bem quanto por dois modelos de aprendizado de máquina, inclusive um treinado direto no risco e testado '
-          'num protocolo registrado antes. O modelo só venceu com segurança no número de cancelamentos de planos '
-          'odontológicos do mercado. O número de cancelamentos da Hapvida é o mais difícil de prever, porque a série '
+          'num protocolo registrado antes. O número de cancelamentos da Hapvida é o mais difícil de prever, porque a série '
           'mensal é quase toda ruído em volta da tendência.'),
     ('p', 'As contribuições são um procedimento reprodutível, com dados abertos e duas rodadas de testes registradas '
           'antes de rodar; uma regra de previsão simples e validada, que pode ser atualizada a cada mês; a análise das '
