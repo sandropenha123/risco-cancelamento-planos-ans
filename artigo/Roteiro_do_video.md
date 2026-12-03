@@ -1,10 +1,10 @@
-# 35 — Roteiro do vídeo do Projeto Integrador — 02/12/2026
+# 35 — Roteiro do vídeo do Projeto Integrador — 03/12/2026
 
-Slides: `artigo/slides/Slides_ProjetoIntegrador.pdf`, com 13 slides. Também estão no GitHub, na pasta `artigo/`.
+Slides: `artigo/slides/Slides_ProjetoIntegrador.pdf`, com 16 slides. Também estão no GitHub, na pasta `artigo/`.
 
 ## 1. O que o professor pede
 
-- **Duração:** de 8 a 15 minutos. O ideal é perto de 10. Este roteiro dá cerca de 10 min 30 s.
+- **Duração:** de 8 a 15 minutos. O ideal é perto de 10. Este roteiro dá cerca de 12 min.
 - **Conteúdo:** apresentar o projeto seguindo a estrutura do artigo: problema, trabalhos relacionados,
   metodologia, resultados e conclusão.
 - **Item da nota:** o vídeo é o N6 e vale cerca de 1/6 da nota. Sem vídeo, ele vale zero.
@@ -34,7 +34,7 @@ Slides: `artigo/slides/Slides_ProjetoIntegrador.pdf`, com 13 slides. Também est
 (F11 ou Ctrl + L), e passe com as setas do teclado. Deixe `Slides_com_falas.pdf` ou este roteiro no celular, para ler
 sem aparecer na gravação.
 
-**Para mostrar o código (30 s, no slide 8):** antes de gravar, deixe uma aba aberta no repositório
+**Para mostrar o código (30 s, no slide 6):** antes de gravar, deixe uma aba aberta no repositório
 (github.com/sandropenha123/risco-cancelamento-planos-ans) na pasta `protocolos/` e no arquivo
 `src/rodada2/rodada2_risco.py`. Durante a gravação, troque de janela com Alt + Tab, mostre os arquivos e volte.
 
@@ -50,13 +50,13 @@ sem aparecer na gravação.
 5. **Câmera é opcional,** mas aparecer no canto dá presença. Se usar: luz de frente (janela ou luminária atrás da
    tela), câmera na altura dos olhos e fundo neutro.
 6. **Aponte para os números.** Nos slides com gráfico, mova o mouse devagar até o que está falando, por exemplo a
-   linha do sorteio no slide 10.
+   linha do sorteio no slide 12.
 7. **Mensagem positiva.** O fio do vídeo é: "com dados públicos dá para prever onde a Hapvida vai perder clientes, e
    o que funciona é uma regra simples bem validada". A comparação entre modelos é uma parte da história, não o
    centro.
 8. **Antes de enviar,** assista ao vídeo inteiro uma vez e confira se a voz está audível do começo ao fim.
 
-## 4. Roteiro, slide por slide (cerca de 10 min 30 s)
+## 4. Roteiro, slide por slide (cerca de 12 min)
 
 As falas são sugestões; adapte ao seu jeito.
 
@@ -73,8 +73,8 @@ praticamente iguais. A pergunta prática não é só quantos clientes a empresa 
 contrato, faixa de idade e tipo de vínculo."
 
 ### Slide 3 — As perguntas (1:40 a 2:20)
-"O trabalho tem duas perguntas. A primeira: com dados públicos, dá para apontar, com 12 meses de antecedência, onde a
-saída da Hapvida vai piorar mais que a do mercado? A segunda: um modelo de aprendizado de máquina faz isso melhor
+"O trabalho tem duas perguntas. A primeira: com dados públicos, dá para apontar, com 12 meses de antecedência, onde o
+cancelamento da Hapvida vai piorar mais que o do mercado? A segunda: um modelo de aprendizado de máquina faz isso melhor
 que regras simples? E há uma lacuna: os estudos de cancelamento, o chamado churn, usam dados individuais de clientes
 e perguntam quem vai sair. Não encontrei estudos que façam esta pergunta com dados públicos, comparando a empresa com o
 mercado."
@@ -92,55 +92,71 @@ grupo Hapvida, com as empresas incorporadas, do resto do mercado, e retirei as t
 cancelamentos mas não são. A unidade de análise é a célula: um estado combinado com tipo de contratação, faixa etária e
 vínculo. A figura mostra o caminho: dados, preparação, células, análise das séries, testes e a lista de risco."
 
-### Slide 6 — As séries (3:50 a 4:50)
-"Analisei a taxa mensal de cancelamento como série temporal, com a decomposição STL. Dois achados. Primeiro, a taxa
-da Hapvida subiu na tendência, de 3,0 para 3,5 cancelamentos por 100 vínculos ao mês, mas mês a mês ela é
-praticamente ruído: o teste de Ljung-Box não acha padrão. Segundo, e mais importante: a variação dos cancelamentos de
-um ano tende a se inverter no ano seguinte. Esse é o sinal que permite prever."
-
-### Slide 7 — Panorama (4:50 a 5:40)
-"Antes do detalhe, o panorama. Com dados públicos dá para apontar, 12 meses antes, onde o cancelamento vai piorar,
-com nota de até 0,73, lembrando que 0,5 é um sorteio e 1 é acerto total. O número exato de cancelamentos é mais
-difícil: o modelo erra cerca de 10%, contra 14% de repetir o último ano, mas sem segurança estatística. E uma regra
-simples bem validada faz o trabalho tão bem quanto os modelos."
-
-### Slide 8 — Como testei (5:40 a 6:50, com 30 s de código)
+### Slide 6 — Como testei (3:50 a 5:00, com 30 s de código)
 "Como testei: em cada uma de 13 datas, de setembro de 2024 a setembro de 2025, os métodos usam só o passado e preveem
-os 12 meses seguintes, que comparo com o que de fato aconteceu. Uma célula é vermelha quando a saída da Hapvida piora
-pelo menos 1 ponto a mais que a do mercado. E, para dizer que um método vence, exigi quatro critérios estatísticos. O
-mais importante: escrevi o protocolo e registrei uma assinatura digital dos arquivos antes de rodar. Vou mostrar
-rapidamente."
+os 12 meses seguintes, que comparo com o que de fato aconteceu. Uma célula é vermelha quando o cancelamento da
+Hapvida piora mais de 1 ponto acima do mercado. A medida é a nota de ordenação: 0,5 é um sorteio e 1 é acerto total. E,
+para dizer que um método vence, exigi quatro critérios estatísticos, entre eles vencer em pelo menos 9 das 13 datas e
+não perder na última. O mais importante: escrevi o protocolo e registrei uma assinatura digital dos arquivos antes de
+rodar. Vou mostrar rapidamente."
 *(Alt + Tab: mostre `protocolos/` e o `rodada2_risco.py` no GitHub.)*
 "Aqui estão os protocolos e o registro do hash, e aqui o código da segunda rodada. Assim ninguém pode ajustar o teste
 depois de ver o resultado."
 
-### Slide 9 — Resultado (6:50 a 7:50)
-"Na primeira rodada, o modelo, uma média de regressão ridge com XGBoost, venceu a regra simples do protocolo. Mas a
-persistência, que repete a piora do último ano, ficou abaixo do sorteio: onde a saída piorou, ela tende a melhorar. Ao
-inverter essa regra, ela empata com o modelo. Então fiz uma segunda rodada, também registrada antes, com um modelo
-novo treinado direto no risco. Ele também não superou a regra invertida. Conclusão: o que permite prever é a reversão,
-e uma regra simples já a captura."
+### Slide 7 — A resposta curta (5:00 a 5:40)
+"Antes do detalhe, a resposta curta. Com dados públicos dá para apontar, 12 meses antes, onde o cancelamento vai
+piorar, com nota de até 0,73, contra 0,5 de um sorteio. Uma regra simples faz isso tão bem quanto os modelos. O número
+exato de cancelamentos é mais difícil: o modelo erra cerca de 10%, contra 14% de repetir o último ano, mas sem
+segurança estatística."
 
-### Slide 10 — Curva ROC (7:50 a 8:20)
+### Slide 8 — A série (5:40 a 6:20)
+"Analisei a taxa mensal de cancelamento como série temporal, com a decomposição STL. A tendência da Hapvida subiu de
+3,0 para 3,5 cancelamentos por 100 vínculos ao mês, enquanto a do mercado ficou estável. Tirando tendência e
+sazonalidade, o que sobra mês a mês é ruído: o teste de Ljung-Box não acha padrão."
+
+### Slide 9 — De onde veio a alta (6:20 a 7:00)
+"De onde veio a alta? A taxa anual subiu 3,9 pontos, de 34,5 para 38,4 cancelamentos por 100 vínculos. Os titulares
+respondem por 3 desses pontos, os planos empresariais por 2,3 e São Paulo, sozinho, por 2,2."
+
+### Slide 10 — A reversão (7:00 a 7:50)
+"Este é o achado mais importante das séries. Cada ponto é a média de um décimo das células. As células cujo
+cancelamento mais subiu num ano tendem a cair no ano seguinte, e as que mais caíram tendem a subir. A correlação foi
+de menos 0,29 na Hapvida, e também nas células grandes, então não é só ruído de célula pequena. Esse é o sinal que
+permite prever."
+
+### Slide 11 — Resultado do risco (7:50 a 8:50)
+"Na primeira rodada, o modelo M1, uma média de regressão ridge com XGBoost, teve nota de 0,63 a 0,71 e superou a regra
+simples do protocolo, que ficou perto de 0,5. Mas a persistência, que repete a piora do último ano, ficou abaixo do
+sorteio: onde o cancelamento piorou, ele tende a melhorar. Ao inverter essa regra, ela empata com o modelo. Então fiz
+uma segunda rodada, também registrada antes, com um modelo novo treinado direto no risco. Ele também não superou a
+regra invertida. Conclusão: o que permite prever é a reversão, e uma regra simples já a captura."
+
+### Slide 12 — Curva ROC (8:50 a 9:20)
 "A curva ROC mostra isso de forma visual. As curvas da regra invertida e dos dois modelos estão praticamente
 sobrepostas, bem acima da diagonal do sorteio. E a regra do protocolo inicial está em cima da diagonal. A lição de
 método: comparado só com ela, o modelo pareceria muito melhor do que é."
 
-### Slide 11 — Erros e número (8:20 a 9:00)
-"Na análise de erros, vi que no fim do período a reversão perdeu força, e que, quando a saída quase não mudou no
-último ano, a regra fica sem sinal. Já o número exato de cancelamentos da Hapvida é difícil de prever: o modelo errou
-menos que o acaso, cerca de 10% contra 14%, mas não de forma estável, porque a série mensal é ruído."
+### Slide 13 — Análise de erros (9:20 a 10:00)
+"Os métodos erram em momentos diferentes. Nas primeiras datas, a regra invertida foi bem melhor; nas últimas, quando o
+cancelamento acelerou, ela caiu e o M2 ficou à frente. Quando a piora no último ano foi pequena, a regra tem pouco
+sinal. Por isso a média empata, mas os erros não são os mesmos."
 
-### Slide 12 — Lista de risco para 2027 (9:00 a 9:40)
+### Slide 14 — O número de cancelamentos (10:00 a 10:40)
+"A outra pergunta era o número exato de cancelamentos da Hapvida. O modelo errou de 9,6 a 11,4%, contra 12,3 a 15,1%
+de repetir os últimos 12 meses. Mas perdeu na data mais recente em 7 dos 8 recortes e não passou nos critérios. O
+motivo é o que a série mostrou: mês a mês é ruído."
+
+### Slide 15 — Lista de risco para 2027 (10:40 a 11:20)
 "Com os dados até setembro de 2026, montei a lista de risco para 2027. O Amazonas concentra o risco: 14 das 39
-células do topo, num estado onde a carteira cresceu depressa. A lista pede cautela, porque várias células são pequenas
-e, no teste, o topo dela acertou 35%. Ela serve para escolher onde olhar primeiro, não para decidir sozinha."
+células do topo, num estado onde a carteira cresceu depressa. A lista pede cautela: no teste, o topo dela acertou 35%,
+perto da proporção de células vermelhas, e metade das 10 primeiras células é pequena. Ela serve para escolher onde
+olhar primeiro, não para decidir sozinha."
 
-### Slide 13 — Conclusão (9:40 a 10:30)
+### Slide 16 — Conclusão (11:20 a 12:10)
 "Concluindo: sim, dá para prever, com 12 meses de antecedência e só com dados públicos, onde a Hapvida vai perder
-clientes. O padrão que permite isso é a reversão da saída de um ano para o outro, e uma regra simples, validada em 13
-datas, faz o trabalho tão bem quanto modelos de aprendizado de máquina. O próximo passo é conferir a lista com os dados
-reais de 2027. O código, os protocolos e os resultados estão no GitHub, no link do slide. Obrigado."
+clientes. O padrão que permite isso é a reversão do cancelamento de um ano para o outro, e uma regra simples, validada
+em 13 datas, faz o trabalho tão bem quanto modelos de aprendizado de máquina. O próximo passo é conferir a lista com os
+dados reais de 2027. O código, os protocolos e os resultados estão no GitHub, no link do slide. Obrigado."
 
 ## 5. Depois de gravar
 
