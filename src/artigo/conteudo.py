@@ -282,7 +282,7 @@ METODO_DADOS = [
     ('h1', '3. Metodologia'),
     ('p', 'A Figura 1 resume o processo, descrito a seguir. O código e os protocolos estão no repositório do projeto '
           '(Seção 6).'),
-    ('fig', FIG + 'fig1_processo.png', 14.5, 'Figura 1. Etapas do estudo, dos dados abertos à lista de risco'),
+    ('fig', FIG + 'fig1_processo.png', 13.5, 'Figura 1. Etapas do estudo, dos dados abertos à lista de risco'),
     ('h2', '3.1. Base de dados'),
     ('p', 'Os dados vêm do conjunto *Informações consolidadas de beneficiários*, do Portal de Dados Abertos da ANS [ANS '
           f'2026a]: {num(NV5["base_arquivos"], 0)} arquivos mensais por UF, com {num(NV5["base_gb"])} GB e '
@@ -388,7 +388,7 @@ RESULT_SERIES = [
           f'{num(VAR_MER)}%. A taxa de cancelamento da Hapvida subiu de {num(S25)} para {num(S26)} por 100 vínculos do início do '
           f'período; no mercado, a saída foi de {num(MS26)}. A Figura 2 mostra a mesma taxa mês a mês, com a tendência '
           'estimada pela STL, e a Tabela 3 resume os testes.'),
-    ('fig', FIG + 'fig2_series_stl.png', 12.5,
+    ('fig', FIG + 'fig2_series_stl.png', 10.5,
      'Figura 2. Taxa mensal de saída por 100 vínculos do mês anterior (linhas finas) e tendência da '
      'decomposição STL (linhas grossas), na Hapvida e no mercado, no Brasil'),
     ('tab', tab_series('Tabela 3. Diagnóstico das séries mensais de saída, médico-hospitalar (testes a 5%; Ljung-Box com 12 '
@@ -405,13 +405,21 @@ RESULT_SERIES = [
           f'de 2026, saíram da Hapvida {mil(D_OUT_JUN)} mil vínculos a mais que um ano antes; de julho a setembro de '
           f'2026, foram {mil(D_JUL_SET)} mil a mais. Dos {num(SUBIDA)} pontos de aumento da '
           f'saída, {num(dec("vinculo", "titular"))} vieram de titulares, {num(dec("contratacao", "empresarial"))} do '
-          f'plano empresarial e {num(dec("uf", "SP"))} de São Paulo; a saída subiu em todas as faixas etárias.'),
+          f'plano empresarial e {num(dec("uf", "SP"))} de São Paulo (Figura 3); a saída subiu em todas as faixas '
+          'etárias.'),
+    ('fig', FIG + 'fig_decomposicao.png', 9.0,
+     'Figura 3. Contribuição de cada grupo para a alta da taxa de cancelamento da Hapvida, nos 12 meses até '
+     '09/2026 em relação aos 12 meses anteriores (pontos por 100 vínculos)'),
     ('p', 'Por fim, a variação da taxa de saída de uma célula num ano tende a se inverter no ano seguinte. A correlação '
           f'de Spearman entre as duas variações foi de {num(RH.spearman, 2)} na Hapvida e de {num(RM.spearman, 2)} no '
           f'mercado; no quarto de células maiores da Hapvida (mediana de '
           f'{mil(RH4.ativos_mediana, 0)} mil vínculos), foi de {num(RH4.spearman, 2)}. Por isso a reversão não é só ruído de células pequenas; parte é '
-          'regressão à média [Barnett et al. 2005], e parte parece ser dinâmica real da carteira. Esse é o sinal que os '
-          'métodos de risco podem aproveitar.'),
+          'regressão à média [Barnett et al. 2005], e parte parece ser dinâmica real da carteira. A Figura 4 mostra o '
+          'padrão: as células cuja taxa mais subiu num ano tendem a cair no seguinte, e as que mais caíram tendem a '
+          'subir. Esse é o sinal que os métodos de risco podem aproveitar.'),
+    ('fig', FIG + 'fig_reversao.png', 8.0,
+     'Figura 4. Variação da taxa de cancelamento de cada célula num ano contra a do ano seguinte, recorte de idade '
+     'e vínculo, 13 origens; cada ponto é a média de um décimo das células'),
 ]
 
 
@@ -524,7 +532,7 @@ RESULT_RISCO = [
           f'ficou {entre(D1.min(), D1.max())}, sem significância em nenhum recorte.'),
     ('p', 'A rodada 2 deu ao modelo uma chance justa. O M2, treinado direto no escore de risco e com sete atributos de '
           f'reversão, teve nota {entre(P2.auc_M2.min(), P2.auc_M2.max())} e não venceu a persistência invertida em '
-          f'nenhum recorte (Tabela 4 e Figura 3). Foi melhor em {EXTENSO[len(MELHOR_M2)]} recortes '
+          f'nenhum recorte (Tabela 4 e Figura 5). Foi melhor em {EXTENSO[len(MELHOR_M2)]} recortes '
           f'({"; ".join(NOME[k] for k in MELHOR_M2)}), mas sem significância (valor p '
           f'corrigido de pelo menos {pval(P2.loc[MELHOR_M2, "M2_x_invertida_p_holm"].min())}), e ficou abaixo dela nos '
           'demais; no recorte com as três aberturas, o intervalo de confiança da diferença ficou todo abaixo de zero '
@@ -534,18 +542,18 @@ RESULT_RISCO = [
           f'M1 ({faixa(RC1.mr_ganho.min(), RC1.mr_ganho.max())}). O sinal que permite ordenar o risco é a reversão, e '
           'uma regra de uma linha o captura tão bem quanto os modelos. É o que a literatura de previsão encontra com frequência [Makridakis et al. 2022], e mostra por '
           'que a escolha da referência decide a conclusão.'),
-    ('fig', FIG + 'fig3_auc_recortes.png', 13.0,
-     'Figura 3. Nota de ordenação (área sob a curva ROC, média das 13 origens) da regra simples, da persistência '
+    ('fig', FIG + 'fig3_auc_recortes.png', 11.5,
+     'Figura 5. Nota de ordenação (área sob a curva ROC, média das 13 origens) da regra simples, da persistência '
      'invertida, do M1 e do M2 no risco de cancelamento da Hapvida'),
     ('tab', tab_risco('Tabela 4. Risco de cancelamento da Hapvida contra o mercado nos 8 recortes: células vermelhas, '
                       'nota de ordenação dos concorrentes, comparação do M2 com a persistência invertida (ganho, valor '
                       'p corrigido para 8 testes e origens em que o M2 é melhor, de 13) e acerto no topo 10')),
-    ('p', 'A Figura 4 mostra as curvas ROC no recorte de idade e vínculo, com as 13 origens juntas. Cada curva diz '
+    ('p', 'A Figura 6 mostra as curvas ROC no recorte de idade e vínculo, com as 13 origens juntas. Cada curva diz '
           'quantas das células que de fato pioraram o método aponta para cada proporção de alarmes falsos aceita. As '
           'curvas da persistência invertida, do M1 e do M2 ficam praticamente sobrepostas, bem acima da diagonal do '
           'sorteio, e a da regra simples fica sobre ela.'),
-    ('fig', FIG + 'fig4_roc.png', 8.5,
-     'Figura 4. Curvas ROC do risco de cancelamento no recorte de idade e vínculo, com as 13 origens juntas; entre '
+    ('fig', FIG + 'fig4_roc.png', 7.5,
+     'Figura 6. Curvas ROC do risco de cancelamento no recorte de idade e vínculo, com as 13 origens juntas; entre '
      'parênteses, a área sob a curva desse conjunto, que difere pouco da média por origem da Tabela 4'),
     ('h2', '4.3. Comparação entre os modelos'),
     ('p', 'A Tabela 5 separa os componentes. No M1, o ridge sozinho teve nota '
@@ -557,7 +565,7 @@ RESULT_RISCO = [
     ('tab', tab_componentes('Tabela 5. Nota de ordenação de cada componente dos modelos e da média, nos 8 recortes')),
     ('h2', '4.4. Análise de erros'),
     ('p', 'Os erros foram analisados no recorte de idade e vínculo, o da lista de 2027. Primeiro, o desempenho muda no '
-          'tempo. Nas origens de setembro de 2024 a janeiro de 2025, a nota da persistência invertida ficou em '
+          'tempo (Figura 7). Nas origens de setembro de 2024 a janeiro de 2025, a nota da persistência invertida ficou em '
           f'{faixa(m(INICIO_T, "invertida").min(), m(INICIO_T, "invertida").max())} e a do M2, em '
           f'{faixa(m(INICIO_T, "M2").min(), m(INICIO_T, "M2").max())}. Nas três últimas origens, cujos 12 meses '
           'seguintes chegam a meados de 2026, quando a saída acelerou, a da invertida caiu para '
@@ -568,6 +576,9 @@ RESULT_RISCO = [
           f'contra {num(eg("piora no último ano (tamanho)", "pequena", "M2"), 2)} do M2; nas de piora grande, '
           f'{num(eg("piora no último ano (tamanho)", "grande", "invertida"), 2)}, contra '
           f'{num(eg("piora no último ano (tamanho)", "grande", "M2"), 2)}.'),
+    ('fig', FIG + 'fig_origens.png', 10.0,
+     'Figura 7. Nota de ordenação da persistência invertida, do M1 e do M2 em cada uma das 13 origens, '
+     'recorte de idade e vínculo'),
     ('p', 'Terceiro, no topo da lista. Nas 13 origens, das 130 posições do topo 10, o M1 acertou '
           f'{int(ERR_TOP.loc["M1", "acerto"])}, o M2 {int(ERR_TOP.loc["M2", "acerto"])} e a invertida '
           f'{int(ERR_TOP.loc["invertida", "acerto"])}. Dos {int(ERR_TOP.loc["invertida", "alarme falso"])} alarmes '
@@ -607,7 +618,7 @@ RESULT_FIM = [
     ('p', 'Como o M2 não venceu no recorte de idade e vínculo, a lista de 2027 usa, pela regra registrada antes da '
           'rodada 2, a persistência invertida, calculada com os dados até setembro de 2026 (Tabela 7). Ela aponta '
           'células em que a saída da Hapvida caiu no último ano, ou subiu menos que a do mercado, e que por isso tendem '
-          f'a piorar. Das {num(LR.dez_pct, 0)} células do topo de 10%, {UF_TOP10PCT_AM} são do Amazonas, onde a '
+          f'a piorar. Das {num(LR.dez_pct, 0)} células do topo de 10%, {UF_TOP10PCT_AM} são do Amazonas (Figura 8), onde a '
           f'carteira cresceu de {mil(N["AM_ativos_2024-09"])} mil para {mil(N["AM_ativos_2025-09"])} mil vínculos no ano '
           f'até setembro de 2025 e a saída caiu, no ano seguinte, de {num(N["AM_saem_2025-09"])} para '
           f'{num(N["AM_saem_2026-09"])} por 100. A lista deve ser lida com cautela: no teste, o topo 10 da invertida '
@@ -618,6 +629,9 @@ RESULT_FIM = [
           + '; '.join(f'{PLU[r.vinculo]} de {r.faixa} {UF_EM[r.uf]}' for _, r in LN.iterrows()) + '. Além disso, '
           f'{int((LT.hap_ativos < 3000).sum())} das 10 células da lista têm menos de 3 mil vínculos, e a taxa de saída de '
           'células tão pequenas oscila muito de um ano para outro.'),
+    ('fig', FIG + 'fig_lista_uf.png', 7.0,
+     'Figura 8. UFs das células entre as 10% de maior risco de cancelamento para os 12 meses até 09/2027, '
+     'pela persistência invertida, recorte de idade e vínculo'),
     ('tab', tab_lista('Tabela 7. As dez células de maior risco para os 12 meses até 09/2027 pela persistência '
                       'invertida, recorte de idade e vínculo, com a posição de cada uma no M2 e no M1 (entre '
                       f'{num(LR.validas, 0)} células)')),

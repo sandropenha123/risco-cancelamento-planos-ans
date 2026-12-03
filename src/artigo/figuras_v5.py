@@ -7,6 +7,7 @@ o cinza é só referência (mercado), nunca série categórica.
 import os
 
 import matplotlib
+import matplotlib.ticker
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
@@ -166,7 +167,108 @@ def figura_roc():
     plt.close(fig)
 
 
+def figura_decomposicao():
+    """De onde veio a alta da taxa de cancelamento da Hapvida (pontos por 100), 12 meses até 09/2026 x ano anterior."""
+    d = pd.read_csv('E:/projeto_integrador/artigo/versao4/dados/decomposicao.csv')
+    d = d[d.grupo.eq('Hapvida') & d.fluxo.eq('can')]
+    nomes = {'titular': 'Titulares', 'dependente': 'Dependentes', 'empresarial': 'Empresarial', 'individual': 'Individual',
+             'adesao': 'Adesão'}
+    blocos = []
+    for corte, rot in (('vinculo', 'Vínculo'), ('contratacao', 'Contratação')):
+        x = d[d.corte.eq(corte)].sort_values('contribuicao', ascending=False)
+        blocos.append((rot, [(nomes[c], v) for c, v in zip(x.categoria, x.contribuicao)]))
+    x = d[d.corte.eq('uf')].sort_values('contribuicao', ascending=False)
+    top = x.head(3)
+    blocos.append(('UF', [(c, v) for c, v in zip(top.categoria, top.contribuicao)]
+                   + [('Demais UFs', x.contribuicao.sum() - top.contribuicao.sum())]))
+    rotulos, valores, grupo_y = [], [], []
+    y = 0
+    for rot, itens in blocos:
+        grupo_y.append((rot, y))
+        for nome, v in itens:
+            rotulos.append((y, nome))
+            valores.append((y, v))
+            y += 1
+        y += 0.6
+    fig, ax = plt.subplots(figsize=(5.6, 3.3))
+    for (yy, v) in valores:
+        ax.barh(-yy, v, height=0.7, color=AZUL)
+        ax.text(v + 0.04, -yy, br(v), va='center', fontsize=7, color=TINTA)
+    ax.set_yticks([-yy for yy, _ in rotulos], [n for _, n in rotulos], fontsize=7.5)
+    for rot, yy in grupo_y:
+        ax.text(-0.02, -yy + 0.75, rot, transform=ax.get_yaxis_transform(), ha='right', fontsize=7.5,
+                fontweight='bold', color=TINTA)
+    ax.set_xlabel('Contribuição para a alta da taxa de cancelamento (pontos por 100 vínculos)', fontsize=7.5)
+    ax.grid(axis='y', visible=False)
+    ax.set_xlim(0, max(v for _, v in valores) * 1.15)
+    ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: br(v)))
+    fig.savefig(f'{FIG}/fig_decomposicao.png')
+    plt.close(fig)
+
+
+def figura_reversao():
+    """Variação da taxa de cancelamento num ano contra a do ano seguinte, médias por décimo (células idade x vínculo)."""
+    r = pd.read_csv('E:/projeto_integrador/artigo/versao5/dados/reversao_celulas_detalhe.csv')
+    fig, ax = plt.subplots(figsize=(5.2, 3.2))
+    for g, cor, mk, nome in (('Demais', CINZA, 's', 'Mercado'), ('Hapvida', AZUL, 'o', 'Hapvida')):
+        x = r[r.grupo.eq(g)].copy()
+        x['dec'] = pd.qcut(x.antes, 10, labels=False)
+        m = x.groupby('dec')[['antes', 'depois']].mean()
+        ax.plot(m.antes, m.depois, color=cor, marker=mk, ms=5, lw=1.6, label=nome, zorder=3)
+    ax.axhline(0, color=TEXTO2, lw=0.8)
+    ax.axvline(0, color=TEXTO2, lw=0.8)
+    ax.set_xlabel('Variação da taxa no ano (pontos por 100)', fontsize=8)
+    ax.set_ylabel('Variação no ano seguinte (pontos por 100)', fontsize=8)
+    ax.legend(fontsize=7.5, loc='upper right')
+    ax.text(0.02, 0.04, 'Cada ponto: média de um décimo das células', transform=ax.transAxes, fontsize=6.8,
+            color=TEXTO2)
+    fig.savefig(f'{FIG}/fig_reversao.png')
+    plt.close(fig)
+
+
+def figura_origens():
+    """Nota de ordenação de cada método em cada uma das 13 origens, recorte idade x vínculo."""
+    e = pd.read_csv('E:/projeto_integrador/artigo/versao5/dados/erros_por_origem.csv')
+    fig, ax = plt.subplots(figsize=(5.6, 2.7))
+    x = range(len(e))
+    for col, cor, mk, nome in (('invertida_idade_vinculo', ROXO, '^', 'Persistência invertida'),
+                               ('M1_idade_vinculo', VERDE, 'D', 'M1'), ('M2_idade_vinculo', AZUL, 'o', 'M2')):
+        ax.plot(x, e[col], color=cor, marker=mk, ms=4, lw=1.6, label=nome)
+    ax.axhline(0.5, color=TEXTO2, lw=1, ls=(0, (3, 2)))
+    ax.text(len(e) - 1, 0.51, 'sorteio', ha='right', fontsize=7, color=TEXTO2)
+    ax.set_xticks(list(x), [f'{o[5:]}/{o[2:4]}' for o in e.origem], fontsize=7)
+    ax.set_ylim(0.45, 0.8)
+    ax.set_yticks([0.5, 0.6, 0.7, 0.8], ['0,5', '0,6', '0,7', '0,8'])
+    ax.set_xlabel('Origem (data da previsão)', fontsize=8)
+    ax.set_ylabel('Nota de ordenação', fontsize=8)
+    ax.legend(fontsize=7, ncol=3, loc='upper left')
+    fig.savefig(f'{FIG}/fig_origens.png')
+    plt.close(fig)
+
+
+def figura_lista_uf():
+    """UFs das células do topo de 10% da lista de 2027 (persistência invertida, idade x vínculo)."""
+    p = pd.read_parquet(f'{R2}/previsao_2027_rodada2.parquet')
+    p = p[p.corte.eq('idade x vinculo') & p.valido & p.uf.ne('FOR')].copy()
+    n = int(-(-len(p) // 10))
+    top = p.nlargest(n, 'escore_invertida').uf.value_counts().sort_values()
+    fig, ax = plt.subplots(figsize=(4.6, 2.6))
+    ax.barh(top.index, top.values, color=ROXO, height=0.7)
+    for i, v in enumerate(top.values):
+        ax.text(v + 0.2, i, str(v), va='center', fontsize=7, color=TINTA)
+    ax.set_xlim(0, top.max() * 1.15)
+    ax.set_xlabel(f'Células entre as {n} de maior risco para 09/2027', fontsize=8)
+    ax.tick_params(axis='y', labelsize=7.5)
+    ax.grid(axis='y', visible=False)
+    fig.savefig(f'{FIG}/fig_lista_uf.png')
+    plt.close(fig)
+
+
 if __name__ == '__main__':
+    figura_decomposicao()
+    figura_reversao()
+    figura_origens()
+    figura_lista_uf()
     figura_roc()
     figura_processo()
     figura_series()
