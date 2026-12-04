@@ -4,7 +4,7 @@ Slides: `artigo/slides/Slides_ProjetoIntegrador.pdf`, com 16 slides. Também est
 
 ## 1. O que o professor pede
 
-- **Duração:** de 8 a 15 minutos. O ideal é perto de 10. Este roteiro dá cerca de 12 min.
+- **Duração:** de 8 a 15 minutos. O ideal é perto de 10. Este roteiro dá de 12 a 13 min (o vídeo-modelo, com voz sintética, deu 13 min 17 s). Se passar de 14 min no ensaio, encurte a fala do slide 7, que repete a conclusão.
 - **Conteúdo:** apresentar o projeto seguindo a estrutura do artigo: problema, trabalhos relacionados,
   metodologia, resultados e conclusão.
 - **Item da nota:** o vídeo é o N6 e vale cerca de 1/6 da nota. Sem vídeo, ele vale zero.
