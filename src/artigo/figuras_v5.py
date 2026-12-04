@@ -43,7 +43,7 @@ def figura_processo():
         ('Origens móveis', '13 datas mensais;\nprevisão de 12 meses'),
         ('Concorrentes', 'acaso, regras, persis-\ntência, M1 e M2'),
         ('Avaliação', 'AUC, topo 10, WAPE;\ncritérios e Holm'),
-        ('Lista de 09/2027', 'células de maior\nrisco de saída'),
+        ('Lista de 09/2027', 'células de maior risco\nde cancelamento'),
     ]
     fig, ax = plt.subplots(figsize=(7.0, 2.3))
     ax.set_xlim(0, 4)
@@ -76,7 +76,7 @@ def figura_series():
     s['data'] = pd.to_datetime(s.mes + '-01')
     fig, axs = plt.subplots(1, 1, figsize=(5.2, 2.6), squeeze=False)
     for j, local in enumerate(('Brasil',)):
-        for i, (taxa, rot) in enumerate((('saida', 'Saídas por 100 vínculos'),)):
+        for i, (taxa, rot) in enumerate((('saida', 'Cancelamentos por 100 vínculos'),)):
             ax = axs[i, j]
             for g, cor, nome in (('Demais', CINZA, 'Mercado'), ('Hapvida', AZUL, 'Hapvida')):
                 x = s[s.local.eq(local) & s.grupo.eq(g) & s.taxa.eq(taxa)]

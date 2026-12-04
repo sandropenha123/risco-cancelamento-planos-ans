@@ -65,7 +65,7 @@ for g in ('Hapvida', 'Demais'):
     r = STL(taxa.values, period=12, robust=True).fit()
     N[f'tendencia_saida_{g}_2024-09'] = r.trend[taxa.index.get_loc('2024-09')]
     N[f'tendencia_saida_{g}_2026-09'] = r.trend[-1]
-    # saídas antes e durante o trimestre da reavaliação de contratos divulgada pela empresa (jul a set de 2026)
+    # cancelamentos nos nove meses de out a jun e no último trimestre (jul a set), contra os mesmos meses um ano antes
     for rot, a, b in (('out_jun_2026', '2025-10', '2026-06'), ('out_jun_2025', '2024-10', '2025-06'),
                       ('jul_set_2026', '2026-07', '2026-09'), ('jul_set_2025', '2025-07', '2025-09')):
         N[f'saidas_{g}_{rot}'] = y.cancelados_org.loc[a:b].sum()

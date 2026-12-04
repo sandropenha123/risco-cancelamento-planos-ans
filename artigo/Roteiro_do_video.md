@@ -1,4 +1,4 @@
-# 35 — Roteiro do vídeo do Projeto Integrador — 03/12/2026
+# 35 — Roteiro do vídeo do Projeto Integrador — 04/12/2026
 
 Slides: `artigo/slides/Slides_ProjetoIntegrador.pdf`, com 16 slides. Também estão no GitHub, na pasta `artigo/`.
 
@@ -105,7 +105,7 @@ depois de ver o resultado."
 
 ### Slide 7 — A resposta curta (5:00 a 5:40)
 "Antes do detalhe, a resposta curta. Com dados públicos dá para apontar, 12 meses antes, onde o cancelamento vai
-piorar, com nota de até 0,73, contra 0,5 de um sorteio. Uma regra simples faz isso tão bem quanto os modelos. O número
+piorar, com nota de até 0,73, contra 0,5 de um sorteio. Uma regra simples, a persistência invertida, faz isso tão bem quanto os modelos. O número
 exato de cancelamentos é mais difícil: o modelo erra cerca de 10%, contra 14% de repetir o último ano, mas sem
 segurança estatística."
 
@@ -143,8 +143,8 @@ sinal. Por isso a média empata, mas os erros não são os mesmos."
 
 ### Slide 14 — O número de cancelamentos (10:00 a 10:40)
 "A outra pergunta era o número exato de cancelamentos da Hapvida. O modelo errou de 9,6 a 11,4%, contra 12,3 a 15,1%
-de repetir os últimos 12 meses. Mas perdeu na data mais recente em 7 dos 8 recortes e não passou nos critérios. O
-motivo é o que a série mostrou: mês a mês é ruído."
+de repetir os últimos 12 meses. Mas perdeu na data mais recente em 7 dos 8 recortes e não passou nos critérios. Só a regra simples passou
+contra o acaso, e num único recorte. O motivo é o que a série mostrou: mês a mês é ruído."
 
 ### Slide 15 — Lista de risco para 2027 (10:40 a 11:20)
 "Com os dados até setembro de 2026, montei a lista de risco para 2027. O Amazonas concentra o risco: 14 das 39
@@ -154,8 +154,8 @@ olhar primeiro, não para decidir sozinha."
 
 ### Slide 16 — Conclusão (11:20 a 12:10)
 "Concluindo: sim, dá para prever, com 12 meses de antecedência e só com dados públicos, onde a Hapvida vai perder
-clientes. O padrão que permite isso é a reversão do cancelamento de um ano para o outro, e uma regra simples, validada
-em 13 datas, faz o trabalho tão bem quanto modelos de aprendizado de máquina. O próximo passo é conferir a lista com os
+clientes. O padrão que permite isso é a reversão do cancelamento de um ano para o outro, e uma regra simples, a persistência invertida,
+validada em 13 datas, faz o trabalho tão bem quanto modelos de aprendizado de máquina. O próximo passo é conferir a lista com os
 dados reais de 2027. O código, os protocolos e os resultados estão no GitHub, no link do slide. Obrigado."
 
 ## 5. Depois de gravar
